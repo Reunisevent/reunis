@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Le quiz · Réunis</title>
+<meta name="theme-color" content="#FAF1F1">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+@font-face{font-family:'Abril Fatface';font-weight:400;font-display:swap;src:url('/fonts/abril-fatface-v25-latin-400.woff2') format('woff2')}
+@font-face{font-family:'Arimo';font-weight:400;font-display:swap;src:url('/fonts/arimo-v36-latin-400.woff2') format('woff2')}
+@font-face{font-family:'Arimo';font-weight:700;font-display:swap;src:url('/fonts/arimo-v36-latin-700.woff2') format('woff2')}
+/* Charte Réunis : fond rose poudré, noir, rose et corail en accents, lavande en douceur.
+   Abril Fatface pour les titres et les lettres-réponses, Arimo pour le texte. */
+:root{--bg:#FAF1F1;--white:#fff;--noir:#000;--rose:#D65B80;--corail:#F86A6A;--lav:#C1C3E6;--mut:#7d7474;--line:rgba(0,0,0,.12)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--noir);font:17px/1.5 Arimo,system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+h1,h2,.disp{font-family:'Abril Fatface',Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:100px;min-height:48px;padding:12px 24px;font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;background:var(--noir);color:var(--white);transition:background .2s}
+button:hover:not(:disabled){background:var(--rose)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.light{background:var(--white);color:var(--noir);border:1px solid var(--line)}
+.light:hover:not(:disabled){background:var(--noir);color:var(--white)}
+.mut{color:var(--mut)}.sm{font-size:14px}
+.logo{font-family:'Abril Fatface',serif;font-size:26px;letter-spacing:-.5px}
+.let{flex:none;display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:var(--bg);border:1px solid var(--noir);font-family:'Abril Fatface',serif;line-height:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.home{min-height:100vh;min-height:100dvh;display:grid;place-items:center;text-align:center;padding:24px}
+.home .logo{font-size:34px}
+.home h1{font-size:clamp(46px,10vw,92px);margin:10px 0 8px}
+.home h1 em{font-style:normal;color:var(--rose)}
+.home .sub{font-size:19px;margin:0 0 34px;color:var(--mut)}
+.home .lets{display:flex;gap:10px;justify-content:center;margin:20px 0 6px;font-size:22px}
+.home .lets .let:nth-child(2){background:var(--rose);border-color:var(--rose);color:#fff}
+.home .lets .let:nth-child(3){background:var(--lav);border-color:var(--lav)}
+.home .lets .let:nth-child(4){background:var(--corail);border-color:var(--corail);color:#fff}
+.choose{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.choose button{min-width:240px;font-size:14px;padding:16px 26px}
+</style>
+<div id="app">
+  <section class="home">
+    <div>
+      <div class="logo">Réunis</div>
+      <div class="lets" aria-hidden="true"><span class="let">A</span><span class="let">B</span><span class="let">C</span><span class="let">D</span></div>
+      <h1>Le <em>quiz</em></h1>
+      <p class="sub">Les questions sur grand écran, les réponses sur vos téléphones.</p>
+      <div class="choose">
+        <button id="goPlay">Je joue</button>
+        <button class="light" id="goHost">J'anime la partie</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+/* choix du quiz + éditeur */
+.wrap{max-width:1040px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px) 60px}
+.head{display:flex;flex-wrap:wrap;gap:14px;align-items:end;justify-content:space-between;margin-bottom:24px}
+.head h1{font-size:clamp(34px,5vw,52px)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.qz{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:20px 22px;text-align:left;text-transform:none;letter-spacing:0;font-size:17px;color:var(--noir);display:block;min-height:110px}
+.qz:hover:not(:disabled){background:var(--noir);color:var(--white)}
+.qz b{display:block;font-family:'Abril Fatface',serif;font-weight:400;font-size:24px;line-height:1.15;margin-bottom:6px}
+.qz.loc{background:var(--lav);border-color:var(--lav)}
+.note{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:18px;font-size:15px}
+label.f{display:block;font-weight:700;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.inp{width:100%;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:16px}
+.qcard{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.qhead{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap}
+.qhead b{font-family:'Abril Fatface',serif;font-weight:400;font-size:22px}
+.qhead .tools{display:flex;gap:8px;align-items:center}
+.qhead .tools button{min-height:40px;padding:6px 14px;font-size:11px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.opt{display:flex;gap:8px;align-items:center}
+.opt input[type=radio]{width:24px;height:24px;flex:none;accent-color:var(--rose)}
+.opt .inp{background:var(--bg);border-color:transparent}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}}
+details{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:20px}
+summary{cursor:pointer;font-weight:700}
+.hint{font-size:14px;color:var(--mut)}
+.add{width:100%;background:transparent;color:var(--noir);border:1.5px dashed var(--mut)}
+.add:hover:not(:disabled){background:var(--white);color:var(--noir)}
+</style>
+
+<style>
+/* plateau (grand écran) */
+.stage{min-height:100vh;display:flex;flex-direction:column;padding:clamp(16px,2.5vw,34px) max(3vw,16px);gap:clamp(14px,2vw,26px)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.bar .tag{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.bar .tag span:not(.logo){color:var(--mut);font-weight:700}
+.bar .r{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bar .r button{min-height:40px;padding:6px 16px;font-size:11px}
+.timer{height:6px;border-radius:99px;background:rgba(0,0,0,.08);overflow:hidden}
+.timer i{display:block;height:100%;background:var(--rose);width:100%}
+.qbox{background:var(--white);border-radius:22px;padding:clamp(22px,3.4vw,48px);text-align:center;font-size:clamp(28px,4.2vw,56px);box-shadow:0 18px 40px -24px rgba(214,91,128,.5)}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.meta .num{font-family:'Abril Fatface',serif;font-size:clamp(34px,4.5vw,64px);line-height:1}
+.alist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);flex:1;align-content:start}
+.acard{position:relative;display:flex;align-items:center;gap:18px;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,1.8vw,24px);font-weight:700;font-size:clamp(20px,2.4vw,32px);overflow:hidden;transition:opacity .4s,transform .4s}
+.acard .let{font-size:1em;font-weight:400}
+.acard .fill{position:absolute;inset:0 auto 0 0;background:rgba(193,195,230,.45);z-index:0;transition:width .8s}
+.acard>*:not(.fill){position:relative;z-index:1}
+.acard .n{margin-left:auto;font-family:'Abril Fatface',serif;font-weight:400}
+.acard.ok{background:var(--rose);border-color:var(--rose);color:#fff;transform:scale(1.02)}.acard.ok .let{background:#fff;color:var(--rose);border-color:#fff}.acard.ok .fill{background:rgba(255,255,255,.18)}
+.acard.no{opacity:.35}
+.lobby{flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:center}
+.join{background:var(--white);border-radius:24px;padding:clamp(22px,3vw,40px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:center;box-shadow:0 18px 40px -24px rgba(214,91,128,.5)}
+.join .lbl{font-weight:700;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mut)}
+.join .code{font-family:'Abril Fatface',serif;font-size:clamp(64px,9vw,124px);line-height:1;letter-spacing:.06em;color:var(--rose)}
+.join .url{font-size:15px;overflow-wrap:anywhere;margin:4px 0 16px}
+.qr{width:clamp(140px,15vw,210px);aspect-ratio:1}.qr svg{width:100%;height:100%;display:block}
+.lobby h1{font-size:clamp(36px,4.6vw,62px);margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start;min-height:56px}
+.chip{background:var(--noir);color:#fff;border-radius:100px;padding:8px 18px;font-weight:700;font-size:clamp(16px,1.7vw,22px);animation:pop .4s ease-out}
+.chip:nth-child(3n+2){background:var(--rose)}.chip:nth-child(3n){background:var(--lav);color:var(--noir)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.board{flex:1;max-width:900px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.board h1{font-size:clamp(40px,5.5vw,72px);text-align:center;margin-bottom:12px}
+.row{display:flex;align-items:center;gap:16px;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:12px 20px;font-size:clamp(18px,2.1vw,28px);font-weight:700}
+.row .rk{font-family:'Abril Fatface',serif;font-weight:400;width:1.5em;color:var(--rose)}
+.row .gn{color:var(--rose);font-size:.7em;margin-left:auto;white-space:nowrap}
+.row .pt{font-family:'Abril Fatface',serif;font-weight:400;white-space:nowrap}
+.row.first{background:var(--noir);color:#fff;border-color:var(--noir)}.row.first .rk,.row.first .gn{color:var(--lav)}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:16px;max-width:820px;margin:10px auto 0;width:100%}
+.pod{text-align:center;font-weight:700}
+.pod .nm{font-family:'Abril Fatface',serif;font-weight:400;font-size:clamp(20px,2.4vw,32px);overflow-wrap:anywhere}
+.pod .blk{margin-top:8px;border-radius:16px 16px 0 0;display:grid;place-items:start center;padding-top:14px;font-family:'Abril Fatface',serif;font-size:clamp(36px,5vw,70px)}
+.acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.acts .big,.meta .big{font-size:14px;padding:16px 30px}
+.netmsg{background:var(--corail);color:#fff;border-radius:100px;padding:6px 14px;font-weight:700;font-size:14px}
+@media(max-width:760px){.lobby{grid-template-columns:minmax(0,1fr)}.alist{grid-template-columns:minmax(0,1fr)}.join{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}}
+</style>
+
+<style>
+/* téléphone */
+.phone{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));gap:14px}
+.phone .top{display:flex;justify-content:space-between;align-items:center;font-weight:700;gap:8px}
+.phone .top .logo{font-size:22px}
+.phone .top .who{background:var(--noir);color:#fff;border-radius:100px;padding:4px 14px;font-size:14px}
+.center{flex:1;display:grid;place-items:center;text-align:center;padding:10px}
+.center h2{font-size:clamp(32px,9vw,46px);margin-bottom:10px}
+.pq{font-family:'Abril Fatface',serif;font-size:23px;line-height:1.2}
+.ptime{height:6px;border-radius:99px;background:rgba(0,0,0,.08);overflow:hidden}.ptime i{display:block;height:100%;background:var(--rose)}
+.pans{display:grid;gap:10px;flex:1;align-content:start}
+.pbtn{display:flex;align-items:center;gap:14px;text-align:left;min-height:66px;font-size:18px;padding:12px 16px;border-radius:16px;background:var(--white);color:var(--noir);border:1px solid var(--line);text-transform:none;letter-spacing:0}
+.pbtn .let{font-size:19px}
+.pbtn:hover:not(:disabled),.pbtn:active{background:var(--rose);color:#fff}
+.jform{width:100%;max-width:360px;display:grid;gap:16px;text-align:left}
+.jform .inp{font-size:22px;padding:14px;text-align:center}
+.jform #cd{font-family:'Abril Fatface',serif;letter-spacing:.2em;text-transform:uppercase;font-size:32px}
+.err{background:var(--corail);color:#fff;border-radius:12px;padding:10px 14px;font-weight:700;font-size:15px}
+.verdict{border-radius:22px;padding:28px 20px;width:100%;max-width:420px;background:var(--white);border:1px solid var(--line)}
+.verdict.ok{background:var(--rose);color:#fff;border-color:var(--rose)}.verdict.ko{background:var(--lav);border-color:var(--lav)}
+.verdict .disp{font-size:42px}
+.verdict .pts{font-size:26px;font-weight:700;margin:6px 0}
+</style>
+
+<script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L='ABCD';
+const PREFIX='reunis-quiz-';
+const SAMPLE={title:'Quiz d\'exemple',qs:[
+ {q:"Quelle est la capitale de l'Australie ?",o:['Sydney','Canberra','Melbourne','Perth'],c:1,t:20},
+ {q:'Combien de cœurs a une pieuvre ?',o:['1','2','3','8'],c:2,t:20},
+ {q:'Quel pays a offert la statue de la Liberté aux États-Unis ?',o:['Royaume-Uni','Espagne','France','Italie'],c:2,t:15},
+ {q:'Qui a écrit « Le Petit Prince » ?',o:['Albert Camus','Antoine de Saint-Exupéry','Victor Hugo','Jacques Prévert'],c:1,t:20},
+ {q:'Quelle planète est la plus proche du Soleil ?',o:['Vénus','Mars','Mercure','La Terre'],c:2,t:15},
+ {q:'Vrai ou faux : pour les botanistes, la tomate est un fruit.',o:['Vrai','Faux','',''],c:0,t:10}
+]};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const ss={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const app=$('#app');
+const hasPeer=()=>typeof Peer==='function';
+const rankTxt=r=>r===1?'1re':r+'e';
+
+/* ================= ANIMATION (grand écran) ================= */
+function loadLocal(){try{const j=JSON.parse(store.get('reunis.quiz'));if(j&&Array.isArray(j.qs))return j}catch(e){}return clone(SAMPLE)}
+let local=loadLocal(),active=local;
+const saveLocal=()=>store.set('reunis.quiz',JSON.stringify(local));
+const playable=qz=>(qz.qs||[]).map(q=>{const o=(q.o||[]).map(s=>String(s||'').trim());const idx=[];o.forEach((s,i)=>{if(s)idx.push(i)});return{q:String(q.q||'').trim(),o:idx.map(i=>o[i]),c:idx.indexOf(+q.c),t:Math.min(120,Math.max(5,+q.t||20))}}).filter(q=>q.q&&q.o.length>=2&&q.c>=0);
+
+let PQ=[],hpeer=null,code='',hnet='off',notionQ=null,notionErr='';
+const conns=new Map();
+const P={};
+const G={ph:'pick',qi:0,id:'',start:0,dur:20,ans:{},gain:{},tm:null};
+const cur=()=>PQ[G.qi];
+const online=()=>Object.keys(P).filter(t=>P[t].on);
+function ranking(){return Object.keys(P).map(t=>[t,P[t].sc]).sort((a,b)=>b[1]-a[1]||P[a[0]].n.localeCompare(P[b[0]].n))}
+function genCode(){const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<4;i++)s+=A[Math.floor(Math.random()*A.length)];return s}
+function joinUrl(){const u=new URL(location.href);u.hash='';u.search='?c='+code;return u.toString()}
+
+function openHost(){
+ if(!hasPeer()){hnet='err';return}
+ code=genCode();hnet='wait';
+ try{hpeer=new Peer(PREFIX+code.toLowerCase(),{debug:0})}catch(e){hnet='err';return}
+ hpeer.on('open',()=>{hnet='on';renderHost()});
+ hpeer.on('error',e=>{if(e&&e.type==='unavailable-id'){hpeer.destroy();openHost()}else if(e&&e.type!=='peer-unavailable'){hnet='err';netBadge()}});
+ hpeer.on('disconnected',()=>{hnet='wait';netBadge();setTimeout(()=>{try{if(hpeer&&!hpeer.destroyed)hpeer.reconnect()}catch(e){}},1500)});
+ hpeer.on('connection',c=>{
+  c.on('data',d=>onMsg(c,d));
+  const gone=()=>{const e=conns.get(c.peer);conns.delete(c.peer);if(e&&P[e.tok]&&![...conns.values()].some(x=>x.tok===e.tok)){P[e.tok].on=false;lobbyRefresh()}};
+  c.on('close',gone);c.on('error',gone);
+ });
+}
+function onMsg(c,d){
+ if(!d||typeof d!=='object')return;
+ if(d.t==='join'){const tok=String(d.tok||'').slice(0,40),n=String(d.n||'').trim().slice(0,20);if(!tok||!n)return;
+  if(!P[tok])P[tok]={n,sc:0,on:true};P[tok].n=n;P[tok].on=true;conns.set(c.peer,{c,tok});send(c,tok);lobbyRefresh();return}
+ if(d.t==='ans'){const e=conns.get(c.peer);if(!e||G.ph!=='q'||d.id!==G.id||G.ans[e.tok])return;const a=Number(d.a);if(!Number.isInteger(a)||a<0||a>=cur().o.length)return;
+  G.ans[e.tok]={a,ms:Math.min(G.dur*1000,Date.now()-G.start)};send(c,e.tok);
+  const el=$('#nAns');if(el)el.textContent=Object.keys(G.ans).length;
+  if(online().every(t=>G.ans[t]))reveal()}
+}
+function stateFor(tok){const live=['lobby','q','reveal','board','end'].includes(G.ph);const s={t:'st',ph:live?G.ph:'wait',id:G.id,qi:G.qi,n:PQ.length,title:active.title};
+ if(G.ph==='q'||G.ph==='reveal'){const q=cur();s.q=q.q;s.o=q.o;s.rem=Math.max(0,G.start+G.dur*1000-Date.now());s.dur=G.dur}
+ if(G.ph==='reveal')s.c=cur().c;
+ const p=P[tok];if(p){const rk=ranking().findIndex(r=>r[0]===tok)+1;const a=G.ans[tok];
+  s.me={n:p.n,sc:p.sc,rk,tot:Object.keys(P).length,gain:G.gain[tok]||0,did:a?1:0,res:G.ph==='reveal'||G.ph==='board'?(a?(a.a===cur().c?1:0):-1):null}}
+ return s}
+function send(c,tok){try{if(c.open)c.send(stateFor(tok))}catch(e){}}
+function broadcast(){for(const {c,tok} of conns.values())send(c,tok)}
+function netBadge(){const b=$('#net');if(!b)return;b.hidden=hnet==='on';b.textContent=hnet==='err'?'Connexion impossible : vérifie internet puis recharge':'Connexion au réseau…'}
+function lobbyRefresh(){if(role!=='host')return;const ch=$('#chips');if(ch){const on=online();ch.innerHTML=on.length?on.map(t=>`<span class="chip">${esc(P[t].n)}</span>`).join(''):'<span class="mut">Personne pour l\'instant…</span>';const k=$('#nPl');if(k)k.textContent=on.length}}
+
+function loadNotion(){notionQ=null;notionErr='';
+ fetch('/api/quiz',{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j.configured)notionErr='off';else if(j.error)notionErr=j.error;notionQ=Array.isArray(j.quizzes)?j.quizzes:[];if(G.ph==='pick')renderHost()})
+ .catch(()=>{notionErr='Les quiz Notion ne sont pas joignables (pas d\'internet ?).';notionQ=[];if(G.ph==='pick')renderHost()})}
+
+function renderPick(){
+ const nq=notionQ===null?'<p class="mut">Chargement des quiz Notion…</p>'
+  :notionErr==='off'?''
+  :notionErr?`<div class="note">${esc(notionErr)}</div>`
+  :notionQ.length?'':'<div class="note">Aucune question dans la base Notion pour l\'instant.</div>';
+ const cards=(notionQ||[]).map((q,i)=>{const n=playable(q).length;return`<button class="qz" data-nq="${i}" ${n?'':'disabled'}><b>${esc(q.title)}</b>${n} question${n>1?'s':''}</button>`}).join('');
+ const ln=playable(local).length;
+ app.innerHTML=`<section class="wrap"><div class="head"><div><div class="logo">Réunis</div><h1>Quel quiz ce soir ?</h1></div><button class="light" id="rf">Actualiser</button></div>
+ <div class="list">${cards}<button class="qz loc" id="loc"><b>Quiz sur cet appareil</b>${ln} question${ln>1?'s':''} · modifiable ici</button></div>${nq}
+ ${notionErr==='off'?'<div class="note">La base Notion des quiz n\'est pas encore reliée. En attendant, prépare tes questions avec « Quiz sur cet appareil ».</div>':''}
+ </section>`;
+ app.querySelectorAll('[data-nq]').forEach(b=>b.onclick=()=>{active=notionQ[+b.dataset.nq];startGame()});
+ $('#loc').onclick=()=>{G.ph='edit';renderHost()};
+ $('#rf').onclick=()=>{loadNotion();renderPick()};
+}
+
+function renderHost(){clearInterval(G.tm);
+ if(G.ph==='pick')return renderPick();
+ if(G.ph==='edit')return renderEditor();
+ const bar=`<div class="bar"><div class="tag"><span class="logo">Réunis</span><span>${esc(active.title||'Quiz')}${G.ph!=='lobby'?` · ${G.qi+1}/${PQ.length}`:''}</span></div><div class="r"><span class="netmsg" id="net" hidden></span>${G.ph!=='lobby'?`<span class="mut sm">Code ${code}</span>`:''}<button class="light" id="fs">Plein écran</button><button class="light" id="quit">Quitter</button></div></div>`;
+ let h='';
+ if(G.ph==='lobby'){const on=online();
+  h=`<div class="lobby"><div class="join"><div><div class="lbl">Scannez ou allez sur</div><div class="url">${esc(joinUrl())}</div><div class="lbl">Code de la partie</div><div class="code">${hnet==='on'?code:'····'}</div></div><div class="qr" id="qr"></div></div>
+  <div><h1><span id="nPl">${on.length}</span> joueur·se·s en ligne</h1><div class="chips" id="chips"></div><div class="acts" style="justify-content:flex-start;margin-top:26px"><button class="big" id="act">Lancer la 1re question</button></div></div></div>`}
+ else if(G.ph==='q'||G.ph==='reveal'){const q=cur(),rv=G.ph==='reveal',cnt=q.o.map(()=>0);Object.values(G.ans).forEach(a=>cnt[a.a]++);const tot=Math.max(1,Object.keys(G.ans).length);
+  h=`${rv?'':'<div class="timer"><i id="tbar"></i></div>'}<div class="qbox disp">${esc(q.q)}</div>
+  <div class="meta">${rv?`<span class="num">${Object.keys(G.ans).length} réponse(s)</span><button class="big" id="act">Voir les scores</button>`
+   :`<span class="num" id="sec">${G.dur}</span><span><span class="num" id="nAns">${Object.keys(G.ans).length}</span> / ${online().length} réponses</span><button class="light" id="act">Arrêter le chrono</button>`}</div>
+  <div class="alist">${q.o.map((o,i)=>`<div class="acard ${rv?(i===q.c?'ok':'no'):''}">${rv?`<span class="fill" style="width:${Math.round(cnt[i]/tot*100)}%"></span>`:''}<span class="let">${L[i]}</span><span>${esc(o)}</span>${rv?`<span class="n">${cnt[i]}</span>`:''}</div>`).join('')}</div>`}
+ else if(G.ph==='board'){const rk=ranking().slice(0,6),last=G.qi+1>=PQ.length;
+  h=`<div class="board"><h1>Le classement</h1>${rk.map(([t,s],i)=>`<div class="row ${i===0?'first':''}"><span class="rk">${i+1}</span><span>${esc(P[t].n)}</span><span class="gn">${G.gain[t]?'+'+G.gain[t]:''}</span><span class="pt">${s}</span></div>`).join('')||'<p class="mut" style="text-align:center">Personne n\'a joué.</p>'}
+  <div class="acts"><button class="big" id="act">${last?'Voir le podium':'Question suivante'}</button></div></div>`}
+ else if(G.ph==='end'){const rk=ranking(),ord=[1,0,2],hh=['24vh','34vh','17vh'],st=['background:var(--lav)','background:var(--rose);color:#fff','background:var(--white);border:1px solid var(--line);border-bottom:0'];
+  h=`<div class="board"><h1>Le podium</h1><div class="podium">${ord.map((j,x)=>rk[j]?`<div class="pod"><div class="nm">${esc(P[rk[j][0]].n)}</div><div>${rk[j][1]} pts</div><div class="blk" style="height:clamp(110px,${hh[x]},360px);${st[x]}">${j+1}</div></div>`:'<div></div>').join('')}</div>
+  ${rk.slice(3,10).map(([t,s],i)=>`<div class="row"><span class="rk">${i+4}</span><span>${esc(P[t].n)}</span><span class="pt" style="margin-left:auto">${s}</span></div>`).join('')}
+  <div class="acts"><button class="big" id="act">Rejouer ce quiz</button><button class="light big" id="toPick">Choisir un autre quiz</button></div></div>`}
+ app.innerHTML=`<section class="stage">${bar}${h}</section>`;
+ netBadge();lobbyRefresh();
+ const qr=$('#qr');if(qr&&hnet==='on'&&typeof qrcode==='function'){try{const g=qrcode(0,'M');g.addData(joinUrl());g.make();qr.innerHTML=g.createSvgTag({cellSize:6,margin:1,scalable:true})}catch(e){}}
+ $('#fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+ $('#quit').onclick=backToPick;
+ const act=$('#act');if(act)act.onclick=mainAction;
+ const tp=$('#toPick');if(tp)tp.onclick=backToPick;
+ if(G.ph==='q'){const tick=()=>{const left=Math.max(0,G.start+G.dur*1000-Date.now());const s=$('#sec'),b=$('#tbar');if(s)s.textContent=Math.ceil(left/1000);if(b)b.style.width=(left/(G.dur*1000)*100)+'%';if(left<=0)reveal()};tick();G.tm=setInterval(tick,100)}
+}
+function backToPick(){G.ph='pick';broadcast();loadNotion();renderHost()}
+function mainAction(){if(G.ph==='lobby')ask(0);else if(G.ph==='q')reveal();else if(G.ph==='reveal'){G.ph='board';broadcast();renderHost()}else if(G.ph==='board'){if(G.qi+1<PQ.length)ask(G.qi+1);else{G.ph='end';broadcast();renderHost()}}else if(G.ph==='end')startGame()}
+function ask(i){G.qi=i;G.id=code+'-'+i+'-'+Date.now().toString(36);G.ans={};G.gain={};G.dur=cur().t;G.start=Date.now();G.ph='q';broadcast();renderHost()}
+function reveal(){if(G.ph!=='q')return;clearInterval(G.tm);const q=cur(),T=G.dur*1000;G.gain={};
+ for(const t of Object.keys(P)){const a=G.ans[t];const pts=a&&a.a===q.c?Math.round(1000*(1-a.ms/T/2)):0;G.gain[t]=pts;P[t].sc+=pts}
+ G.ph='reveal';broadcast();renderHost()}
+function startGame(){PQ=playable(active);if(!PQ.length)return;for(const t of Object.keys(P))P[t].sc=0;G.qi=0;G.ph='lobby';
+ if(!hpeer||hpeer.destroyed)openHost();
+ try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
+ broadcast();renderHost()}
+
+function renderEditor(){
+ const n=playable(local).length;
+ app.innerHTML=`<section class="wrap">
+ <div class="head"><div><button class="light" id="back" style="margin-bottom:14px">← Les quiz</button><h1>Quiz sur cet appareil</h1><p class="mut sm" style="margin:6px 0 0">Enregistré dans ce navigateur uniquement. Coche la bonne réponse ; C et D sont facultatives.</p></div>
+ <button id="launch" ${n?'':'disabled'}>Ouvrir la partie · ${n} question${n>1?'s':''}</button></div>
+ <label class="f" for="qt">Titre du quiz</label><input class="inp" id="qt" value="${esc(local.title)}" style="margin-bottom:20px">
+ ${local.qs.map((q,qi)=>`<div class="qcard"><div class="qhead"><b>Question ${qi+1}</b><div class="tools">
+  <select class="inp" data-q="${qi}" data-t="1" style="width:auto;padding:6px 8px" aria-label="Durée">${[5,10,15,20,30,45,60].map(s=>`<option value="${s}" ${+q.t===s?'selected':''}>${s} s</option>`).join('')}</select>
+  <button class="light" data-up="${qi}" aria-label="Monter" ${qi?'':'disabled'}>↑</button><button class="light" data-del="${qi}">Supprimer</button></div></div>
+  <textarea class="inp" rows="2" data-q="${qi}" data-f="q" placeholder="Écris ta question…">${esc(q.q)}</textarea>
+  <div class="opts">${[0,1,2,3].map(i=>`<div class="opt"><span class="let">${L[i]}</span><input class="inp" data-q="${qi}" data-o="${i}" value="${esc(q.o[i]||'')}" placeholder="Réponse ${L[i]}${i>1?' (facultative)':''}" aria-label="Réponse ${L[i]}"><input type="radio" name="c${qi}" data-q="${qi}" data-c="${i}" ${+q.c===i?'checked':''} aria-label="Bonne réponse ${L[i]}"></div>`).join('')}</div></div>`).join('')}
+ <button class="add" id="add">+ Ajouter une question</button>
+ <details><summary>Copier ou importer ce quiz</summary><p class="hint">Pour garder ces questions ailleurs, copie le texte ; pour importer, colle un texte copié puis « Importer ».</p>
+ <textarea class="inp" id="io" rows="5" style="font-size:13px"></textarea><p style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="light" id="cp">Copier</button><button class="light" id="imp">Importer</button><button class="light" id="rst">Remettre l'exemple</button><span id="iomsg" class="hint"></span></p></details>
+ </section>`;
+ const io=$('#io');io.value=JSON.stringify(local);
+ const msg=t=>{$('#iomsg').textContent=t};
+ const upd=()=>{saveLocal();const k=playable(local).length,b=$('#launch');b.disabled=!k;b.textContent=`Ouvrir la partie · ${k} question${k>1?'s':''}`};
+ $('#qt').oninput=e=>{local.title=e.target.value;saveLocal()};
+ const w=app.querySelector('.wrap');
+ const onEdit=e=>{const d=e.target.dataset;if(d.q===undefined)return;const q=local.qs[+d.q];
+  if(d.f==='q')q.q=e.target.value;else if(d.o!==undefined)q.o[+d.o]=e.target.value;else if(d.c!==undefined)q.c=+d.c;else if(d.t)q.t=+e.target.value;upd()};
+ w.addEventListener('input',onEdit);w.addEventListener('change',onEdit);
+ app.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{local.qs.splice(+b.dataset.del,1);saveLocal();renderEditor()});
+ app.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{const i=+b.dataset.up;[local.qs[i-1],local.qs[i]]=[local.qs[i],local.qs[i-1]];saveLocal();renderEditor()});
+ $('#add').onclick=()=>{local.qs.push({q:'',o:['','','',''],c:0,t:20});saveLocal();renderEditor();const t=app.querySelectorAll('textarea[data-f]');if(t.length)t[t.length-1].focus()};
+ $('#cp').onclick=()=>{if(navigator.clipboard)navigator.clipboard.writeText(JSON.stringify(local)).then(()=>msg('Copié !'),()=>{io.select();msg('Texte sélectionné : copie-le à la main.')});else{io.select();msg('Texte sélectionné : copie-le à la main.')}};
+ $('#imp').onclick=()=>{try{const j=JSON.parse(io.value);if(!Array.isArray(j.qs))throw 0;local={title:String(j.title||'Quiz'),qs:j.qs.map(q=>({q:String(q.q||''),o:[0,1,2,3].map(i=>String((q.o||[])[i]||'')),c:+q.c||0,t:+q.t||20}))};saveLocal();renderEditor()}catch(e){msg('Texte non reconnu.')}};
+ $('#rst').onclick=()=>{local=clone(SAMPLE);saveLocal();renderEditor()};
+ $('#back').onclick=()=>{G.ph='pick';renderHost()};
+ $('#launch').onclick=()=>{active=local;startGame()};
+}
+
+/* ================= JOUEUR·SE (téléphone) ================= */
+let ppeer=null,pconn=null,S=null,joined=false,pnet='off',jerr='',myAns={},seen='',deadline=0,ptm=null,retry=null;
+let me=store.get('reunis.name')||'';
+let pcode=(new URLSearchParams(location.search).get('c')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4);
+let tok=ss.get('reunis.tok');if(!tok){tok=Math.random().toString(36).slice(2)+Date.now().toString(36);ss.set('reunis.tok',tok)}
+
+function pJoin(){
+ if(!hasPeer()){jerr='Le jeu n\'a pas pu se charger : vérifie ta connexion internet.';return renderPlayer()}
+ pnet='wait';jerr='';renderPlayer();
+ if(!ppeer||ppeer.destroyed){
+  ppeer=new Peer({debug:0});
+  ppeer.on('open',pConnect);
+  ppeer.on('error',e=>{const t=e&&e.type;
+   if(t==='peer-unavailable'){if(!joined){jerr='Aucune partie avec ce code. Vérifie les 4 caractères sur l\'écran.';pnet='off';renderPlayer()}else scheduleRetry()}
+   else if(t==='network'||t==='server-error'||t==='socket-error'||t==='socket-closed'){pnet='wait';renderPlayer();scheduleRetry()}});
+  ppeer.on('disconnected',()=>{setTimeout(()=>{try{if(ppeer&&!ppeer.destroyed)ppeer.reconnect()}catch(e){}},1500)});
+ }else if(ppeer.open)pConnect();
+}
+function scheduleRetry(){clearTimeout(retry);retry=setTimeout(()=>{if(ppeer&&ppeer.open)pConnect();else pJoin()},2500)}
+function pConnect(){
+ try{if(pconn)pconn.close()}catch(e){}
+ const c=ppeer.connect(PREFIX+pcode.toLowerCase(),{reliable:true});pconn=c;
+ c.on('open',()=>{joined=true;pnet='on';c.send({t:'join',tok,n:me});renderPlayer()});
+ c.on('data',d=>{if(d&&d.t==='st'){S=d;renderPlayer()}});
+ c.on('close',()=>{if(pconn!==c)return;pnet='wait';renderPlayer();scheduleRetry()});
+}
+
+function renderPlayer(){clearInterval(ptm);
+ const top=`<div class="top"><span class="logo">Réunis</span>${joined?`<span class="who">${esc(me)}</span>`:''}</div>${joined&&pnet!=='on'?'<div class="err">Reconnexion…</div>':''}`;
+ let h;
+ if(!joined){h=`<div class="center"><form class="jform" id="jf"><h2 style="text-align:center">On joue !</h2>
+  <div><label class="f" for="cd">Code affiché sur l'écran</label><input class="inp" id="cd" maxlength="4" value="${esc(pcode)}" autocomplete="off" autocapitalize="characters" required></div>
+  <div><label class="f" for="nm">Ton prénom</label><input class="inp" id="nm" maxlength="20" value="${esc(me)}" autocomplete="nickname" required></div>
+  ${jerr?`<div class="err">${esc(jerr)}</div>`:''}
+  <button style="font-size:15px;min-height:56px" ${pnet==='wait'?'disabled':''}>${pnet==='wait'?'Connexion…':'Rejoindre'}</button></form></div>`}
+ else if(!S||S.ph==='wait'||S.ph==='lobby'){h=`<div class="center"><div><h2>C'est bon ${esc(me)} !</h2><p class="mut">Ton prénom est sur l'écran.<br>La partie va commencer.</p></div></div>`}
+ else if(S.ph==='q'){if(S.id!==seen){seen=S.id;deadline=Date.now()+(+S.rem||0)}
+  const left=Math.max(0,deadline-Date.now()),D=(+S.dur||20)*1000;
+  if(myAns[S.id]!==undefined||(S.me&&S.me.did)){const a=myAns[S.id];h=`<div class="center"><div><h2>Réponse ${a!==undefined?L[a]:''} envoyée</h2><p class="mut">Les yeux sur l'écran…</p></div></div>`}
+  else if(left<=0)h=`<div class="center"><div><h2>Trop tard !</h2><p class="mut">Le temps est écoulé.</p></div></div>`;
+  else{const o=Array.isArray(S.o)?S.o.slice(0,4):[];
+   h=`<div class="ptime"><i id="pt" style="width:${left/D*100}%"></i></div><div class="sm mut">Question ${(+S.qi||0)+1}/${+S.n||'?'} · <span id="pl">${Math.ceil(left/1000)}</span> s</div><div class="pq">${esc(S.q)}</div>
+   <div class="pans">${o.map((t,i)=>`<button class="pbtn" data-a="${i}"><span class="let">${L[i]}</span><span>${esc(t)}</span></button>`).join('')}</div>`;
+   ptm=setInterval(()=>{const l=Math.max(0,deadline-Date.now());const e=$('#pl'),b=$('#pt');if(e)e.textContent=Math.ceil(l/1000);if(b)b.style.width=(l/D*100)+'%';if(l<=0)renderPlayer()},200)}}
+ else{const m=S.me||{sc:0,rk:0,tot:0,gain:0,res:-1};
+  if(S.ph==='reveal'){const ok=Array.isArray(S.o)&&S.o[S.c]!==undefined?`${L[S.c]} · ${esc(S.o[S.c])}`:'';
+   h=`<div class="center"><div class="verdict ${m.res===1?'ok':m.res===0?'ko':''}"><div class="disp">${m.res===1?'Bien joué !':m.res===0?'Raté…':'Pas de réponse'}</div>${m.res===1?`<div class="pts">+${m.gain} points</div>`:''}<p>Bonne réponse : ${ok}</p><p><b>${m.sc} points</b> · ${m.rk?rankTxt(m.rk)+' place':''}</p></div></div>`}
+  else if(S.ph==='board')h=`<div class="center"><div><h2>${m.rk?rankTxt(m.rk)+' place':''}</h2><p style="font-size:20px;font-weight:700">${m.sc} points</p></div></div>`;
+  else h=`<div class="center"><div><h2>${m.rk===1?'Tu as gagné !':'Fin de partie'}</h2><p style="font-size:22px;font-weight:700">${m.rk?rankTxt(m.rk)+' place sur '+m.tot:''}<br>${m.sc} points</p></div></div>`}
+ app.innerHTML=`<section class="phone">${top}${h}</section>`;
+ const jf=$('#jf');if(jf)jf.onsubmit=e=>{e.preventDefault();const c=$('#cd').value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4),n=$('#nm').value.trim().slice(0,20);
+  if(c.length!==4){jerr='Le code fait 4 caractères.';return renderPlayer()}if(!n){jerr='Indique ton prénom.';return renderPlayer()}
+  pcode=c;me=n;store.set('reunis.name',n);pJoin()};
+ app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(!S||S.ph!=='q')return;const a=+b.dataset.a;myAns[S.id]=a;try{pconn&&pconn.open&&pconn.send({t:'ans',id:S.id,a})}catch(e){}renderPlayer()});
+}
+
+/* ================= DÉMARRAGE ================= */
+let role=null;
+$('#goHost').onclick=()=>{role='host';G.ph='pick';loadNotion();renderHost()};
+$('#goPlay').onclick=()=>{role='player';renderPlayer()};
+if(pcode){role='player';renderPlayer()}
+window.addEventListener('beforeunload',e=>{if(role==='host'&&['lobby','q','reveal','board'].includes(G.ph)){e.preventDefault();e.returnValue=''}});
+}
+</script>
+</body>
+</html>
