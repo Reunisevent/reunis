@@ -2,157 +2,204 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="description" content="La boutique ballons Réunis : composez vos guirlandes, arches, colonnes, bouquets hélium et chiffres géants sur-mesure, visualisez le prix en direct et ajoutez-les à votre sélection. Centre-Val de Loire.">
+<meta name="description" content="La boutique ballons Réunis : guirlandes organiques, colonnes couronnées, ballons géants personnalisés et bouquets hélium. Composez vos ballons, voyez l'aperçu et le prix en direct, et ajoutez-les à votre sélection.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Boutique ballons — Réunis</title>
 <link rel="stylesheet" href="style.css">
 <style>
-.bal-wrap{max-width:1120px;margin:0 auto;padding:48px 28px 120px;}
-.bal-eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--rose);font-weight:700;margin-bottom:10px;}
-.bal-hero h1{font-family:'Abril Fatface',serif;font-weight:400;font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.08;margin-bottom:14px;}
-.bal-hero p{font-size:14.5px;line-height:1.85;color:var(--muted);max-width:620px;}
-.bal-etapes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:28px 0 36px;}
-.bal-etape{background:var(--white);border-radius:10px;padding:14px 16px;font-size:12.5px;line-height:1.6;color:var(--noir);}
-.bal-etape b{display:block;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--rose);margin-bottom:4px;}
+@font-face{font-family:'Dancing Script';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/dancing-script-v29-latin-700.woff2') format('woff2');}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/montserrat-v31-latin-600.woff2') format('woff2');}
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/playfair-display-v40-latin-600.woff2') format('woff2');}
 
-/* Créations déjà ajoutées */
-.bal-crea,.bal-grid,.bal-bloc{scroll-margin-top:80px;}
-.bal-crea{background:var(--white);border-radius:14px;padding:20px 22px;margin-bottom:32px;display:none;}
-.bal-crea.visible{display:block;}
-.bal-crea-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px;}
-.bal-crea-title{font-family:'Abril Fatface',serif;font-size:1.35rem;font-weight:400;}
-.bal-crea-link{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--rose);}
-.bal-crea-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;}
-.bal-crea-item{border:1px solid rgba(0,0,0,.08);border-radius:10px;padding:10px;display:flex;gap:10px;align-items:center;animation:balPop .45s ease;}
-@keyframes balPop{from{opacity:0;transform:scale(.96);}to{opacity:1;transform:none;}}
-.bal-crea-item svg{width:74px;height:52px;flex-shrink:0;background:var(--bg);border-radius:6px;}
-.bal-crea-info{flex:1;min-width:0;}
-.bal-crea-name{font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;line-height:1.35;margin-bottom:3px;}
-.bal-crea-prix{font-size:11px;color:var(--muted);margin-bottom:5px;}
-.bal-crea-actions{display:flex;gap:10px;}
-.bal-crea-actions button{background:none;border:none;padding:0;font-size:10.5px;color:var(--muted);text-decoration:underline;text-underline-offset:2px;}
-.bal-crea-actions button:hover{color:var(--rose);}
+.main{min-height:0;}
+.bb{display:grid;grid-template-columns:minmax(0,1fr) 480px;height:calc(100vh - 59px);height:calc(100dvh - 59px);}
+/* Scène */
+.bb-stage{position:relative;overflow:hidden;background:radial-gradient(ellipse at 45% 40%,#FFFDFB 0,#FBF6F2 55%,#F5EDE8 100%);}
+.bb-scene{position:absolute;inset:0 0 44px;display:flex;align-items:center;justify-content:center;padding:24px;}
+.bb-scene .bb-svg{width:100%;height:100%;max-width:980px;filter:drop-shadow(0 26px 26px rgba(90,50,40,.13));}
+.bb-caption{position:absolute;left:22px;right:22px;bottom:16px;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:15px;color:#6F6562;line-height:1.45;}
+.bb-scene.change{animation:bbFondu .45s ease;}
+@keyframes bbFondu{from{opacity:.35;transform:scale(.985);}to{opacity:1;transform:none;}}
 
-/* Mise en page formulaire + récap */
-.bal-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;align-items:start;}
-.bal-bloc{background:var(--white);border-radius:14px;padding:26px 24px;margin-bottom:14px;transition:opacity .3s;}
-.bal-bloc.inactif{opacity:.45;pointer-events:none;}
-.bal-bloc-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;}
-.bal-num{font-family:'Abril Fatface',serif;font-size:1.05rem;color:var(--rose);}
-.bal-bloc-title{font-family:'Abril Fatface',serif;font-size:1.35rem;font-weight:400;}
-.bal-bloc-sub{font-size:12.5px;color:var(--muted);line-height:1.7;margin-bottom:18px;}
-.bal-label{display:block;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:18px 0 8px;}
-.bal-label:first-child{margin-top:0;}
+/* Animations des ballons */
+.bb-a{animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate;}
+.bb-jiggle{animation-name:bbJiggle;}
+.bb-bob{animation-name:bbBob;}
+.bb-sway{animation-name:bbSway;}
+.bb-sway-lent{animation-name:bbSwayLent;}
+.bb-retard{animation-delay:-2.4s !important;}
+@keyframes bbJiggle{from{transform:translate(0,0);}to{transform:translate(1.5px,-4px);}}
+@keyframes bbBob{from{transform:translateY(5px);}to{transform:translateY(-9px);}}
+@keyframes bbSway{from{transform:rotate(-2.2deg);}to{transform:rotate(2.2deg);}}
+@keyframes bbSwayLent{from{transform:rotate(-.8deg);}to{transform:rotate(.8deg);}}
+@media (prefers-reduced-motion:reduce){.bb-a{animation:none;}}
 
-/* Cartes de type */
-.bal-types{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;}
-.bal-type{background:var(--bg);border:2px solid transparent;border-radius:12px;padding:12px 10px 14px;text-align:center;transition:all .2s;color:var(--noir);}
-.bal-type:hover{border-color:rgba(214,91,128,.35);transform:translateY(-2px);}
-.bal-type.selected{border-color:var(--rose);background:rgba(214,91,128,.06);}
-.bal-type svg{width:100%;height:auto;aspect-ratio:300/210;display:block;margin-bottom:6px;}
-.bal-type-name{font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;}
-.bal-type-sub{font-size:11px;color:var(--muted);margin-top:2px;}
-.bal-type-prix{font-size:11px;color:var(--rose);font-weight:700;margin-top:6px;}
+/* Panneau */
+.bb-panel{display:flex;flex-direction:column;min-height:0;background:var(--white);border-left:1px solid rgba(0,0,0,.07);}
+.bb-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:26px 28px 30px;}
+.bb-foot{border-top:1px solid rgba(0,0,0,.08);padding:18px 28px 22px;background:var(--white);box-shadow:0 -10px 24px rgba(255,255,255,.9);}
+.bb-eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#A07D5A;font-weight:700;margin-bottom:6px;}
+.bb-h1{font-family:'Abril Fatface',serif;font-weight:400;font-size:clamp(1.9rem,2.6vw,2.5rem);line-height:1.1;margin-bottom:8px;}
+.bb-intro{font-size:14px;color:var(--muted);margin-bottom:20px;line-height:1.6;}
 
-/* Choix en pastilles */
-.bal-choix{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;}
-.bal-opt{background:var(--white);border:1.5px solid rgba(0,0,0,.12);border-radius:10px;padding:11px 12px;text-align:left;transition:all .2s;color:var(--noir);}
-.bal-opt:hover{border-color:var(--rose);}
-.bal-opt.selected{border-color:var(--noir);background:var(--noir);color:white;}
-.bal-opt-l{display:block;font-size:13px;font-weight:700;}
-.bal-opt-s{display:block;font-size:11px;opacity:.7;margin-top:2px;line-height:1.4;}
-.bal-opt-p{display:block;font-size:11px;font-weight:700;margin-top:5px;color:var(--rose);}
-.bal-opt.selected .bal-opt-p{color:#F4C9C9;}
+/* Liste des produits */
+.bb-prods{display:flex;flex-direction:column;gap:10px;}
+.bb-prod{display:flex;align-items:center;gap:14px;border:1px solid rgba(0,0,0,.12);background:var(--white);padding:10px 16px 10px 10px;text-align:left;transition:border-color .2s,background .2s;color:var(--noir);width:100%;}
+.bb-prod:hover{border-color:rgba(0,0,0,.35);}
+.bb-prod.on{border:2px solid var(--noir);padding:9px 15px 9px 9px;background:#FBF7F4;}
+.bb-thumb{width:72px;height:72px;flex-shrink:0;background:#F7F1EC;display:flex;align-items:center;justify-content:center;}
+.bb-thumb svg{width:100%;height:100%;}
+.bb-prod-txt{flex:1;min-width:0;}
+.bb-prod-nom{font-family:'Abril Fatface',serif;font-size:1.15rem;margin-bottom:3px;}
+.bb-prod-court{font-size:12px;color:var(--muted);line-height:1.45;}
+.bb-prod-prix{align-self:flex-start;font-size:12.5px;font-weight:600;white-space:nowrap;margin-top:6px;}
+.bb-aide{font-size:12.5px;color:var(--muted);margin-top:16px;}
+.bb-aide a{color:var(--noir);text-decoration:underline;text-underline-offset:3px;}
+.bb-teaser-des{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:#A07D5A;font-weight:700;margin-bottom:4px;}
+.bb-teaser-nom{font-family:'Abril Fatface',serif;font-size:1.6rem;margin-bottom:6px;}
+.bb-teaser-txt{font-size:13.5px;color:var(--muted);line-height:1.65;margin-bottom:14px;}
 
-/* Curseur longueur */
-.bal-range-val{font-family:'Abril Fatface',serif;font-size:2.2rem;color:var(--rose);line-height:1;}
-.bal-range-sub{font-size:11px;color:var(--muted);margin:4px 0 14px;}
-.bal-range{width:100%;-webkit-appearance:none;appearance:none;height:4px;border-radius:100px;background:rgba(0,0,0,.1);outline:none;}
-.bal-range::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--rose);cursor:pointer;box-shadow:0 2px 8px rgba(214,91,128,.4);}
-.bal-range::-moz-range-thumb{width:24px;height:24px;border:none;border-radius:50%;background:var(--rose);cursor:pointer;}
-.bal-range-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:8px;}
-.bal-aide{font-size:11.5px;color:var(--muted);line-height:1.65;margin-top:12px;background:var(--bg);border-radius:8px;padding:10px 12px;}
+/* Créations ajoutées */
+.bb-crea{margin-top:26px;padding-top:20px;border-top:1px solid rgba(0,0,0,.08);}
+.bb-crea-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;}
+.bb-crea-titre{font-family:'Abril Fatface',serif;font-size:1.15rem;}
+.bb-crea-lien{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--rose);}
+.bb-crea-item{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(0,0,0,.06);animation:bbFondu .4s ease;}
+.bb-crea-item .bb-thumb{width:58px;height:58px;}
+.bb-crea-info{flex:1;min-width:0;}
+.bb-crea-nom{font-size:12.5px;font-weight:600;line-height:1.35;}
+.bb-crea-prix{font-size:12px;color:var(--muted);}
+.bb-lien{background:none;border:none;padding:0;font-size:11.5px;color:var(--muted);text-decoration:underline;text-underline-offset:2px;margin-left:10px;}
+.bb-lien:hover{color:var(--noir);}
 
-/* Couleurs */
-.bal-palette{display:flex;flex-wrap:wrap;gap:10px;}
-.bal-sw{width:40px;height:40px;border-radius:50%;border:3px solid transparent;position:relative;transition:transform .2s;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);padding:0;}
-.bal-sw:hover{transform:scale(1.12);}
-.bal-sw.selected{border-color:var(--noir);transform:scale(1.12);}
-.bal-sw .bal-sw-n{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:white;text-shadow:0 1px 3px rgba(0,0,0,.6);}
-.bal-sw-legende{font-size:9px;color:var(--muted);text-align:center;margin-top:4px;max-width:52px;line-height:1.2;}
-.bal-sw-wrap{display:flex;flex-direction:column;align-items:center;width:52px;}
-.bal-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;min-height:28px;}
-.bal-chip{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border-radius:100px;padding:5px 10px 5px 6px;font-size:11.5px;}
-.bal-chip i{width:16px;height:16px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1);}
-.bal-chip button{background:none;border:none;font-size:12px;color:var(--muted);padding:0 0 0 2px;}
-.bal-carte{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:13px;cursor:pointer;user-select:none;}
-.bal-check{width:20px;height:20px;border-radius:6px;border:1.5px solid rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s;color:white;font-size:12px;}
-.bal-on .bal-check{background:var(--rose);border-color:var(--rose);}
+/* Configuration */
+.bb-retour{position:sticky;top:-26px;z-index:3;display:flex;align-items:center;gap:10px;margin:-26px -28px 18px;padding:14px 28px;background:var(--white);border-bottom:1px solid rgba(0,0,0,.08);font-size:11.5px;letter-spacing:2.5px;text-transform:uppercase;font-weight:700;color:var(--noir);width:calc(100% + 56px);text-align:left;border-left:none;border-right:none;border-top:none;}
+.bb-retour:hover{color:var(--rose);}
+.bb-pill{display:inline-block;background:#FBE4E9;color:var(--noir);font-size:12px;padding:6px 10px;margin-bottom:6px;line-height:1.4;}
+.bb-sec{border-top:1px solid rgba(0,0,0,.1);padding:20px 0 22px;}
+.bb-sec:first-of-type{margin-top:14px;}
+.bb-sec-head{display:flex;align-items:baseline;gap:10px;margin-bottom:6px;}
+.bb-num{font-size:12px;letter-spacing:1px;color:#A07D5A;}
+.bb-sec-head h2{font-family:'Abril Fatface',serif;font-weight:400;font-size:1.3rem;flex:1;}
+.bb-statut{font-size:13px;color:var(--muted);text-align:right;}
+.bb-sous{font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.55;}
+.bb-label{display:block;font-size:10.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--noir);margin:16px 0 8px;}
+.bb-label small{font-weight:400;letter-spacing:.3px;text-transform:none;color:var(--muted);font-size:12px;margin-left:8px;}
 
-/* Options */
-.bal-options{display:flex;flex-direction:column;gap:8px;}
-.bal-option{display:flex;align-items:center;gap:12px;border:1.5px solid rgba(0,0,0,.1);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color .2s;}
-.bal-option:hover{border-color:rgba(214,91,128,.4);}
-.bal-option.bal-on{border-color:var(--rose);background:rgba(214,91,128,.04);}
-.bal-option-txt{flex:1;font-size:13px;font-weight:600;}
-.bal-option-txt small{display:block;font-weight:400;font-size:11px;color:var(--muted);margin-top:2px;}
-.bal-option-prix{font-size:11.5px;font-weight:700;color:var(--rose);white-space:nowrap;}
-.bal-compteur{display:flex;align-items:center;border:1px solid rgba(0,0,0,.15);border-radius:8px;background:var(--white);}
-.bal-compteur button{width:34px;height:32px;background:none;border:none;font-size:1rem;color:var(--noir);}
-.bal-compteur button:hover{background:var(--bg);}
-.bal-compteur span{min-width:26px;text-align:center;font-size:13px;font-weight:700;}
-.bal-input,.bal-textarea,.bal-select{width:100%;border:1px solid rgba(0,0,0,.15);border-radius:10px;padding:12px 14px;font-family:'Arimo',sans-serif;font-size:14px;background:var(--white);color:var(--noir);outline:none;transition:border-color .2s;}
-.bal-input:focus,.bal-textarea:focus,.bal-select:focus{border-color:var(--rose);}
-.bal-textarea{resize:vertical;min-height:84px;}
-.bal-input-lettres{font-family:'Abril Fatface',serif;font-size:1.6rem;letter-spacing:2px;text-transform:uppercase;}
-.bal-compte{font-size:11px;color:var(--muted);margin-top:6px;}
-.bal-sous{margin-top:10px;display:none;}
-.bal-sous.visible{display:block;}
-.bal-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+/* Boîtes de choix (taille) */
+.bb-boites{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin-top:10px;}
+.bb-boite{border:1px solid rgba(0,0,0,.18);background:var(--white);padding:10px 6px;text-align:center;color:var(--noir);transition:border-color .2s;}
+.bb-boite:hover{border-color:var(--noir);}
+.bb-boite.on{border:2px solid var(--noir);padding:9px 5px;background:#FBF7F4;}
+.bb-boite b{display:block;font-family:'Abril Fatface',serif;font-weight:400;font-size:1.1rem;}
+.bb-boite small{display:block;font-size:11px;color:var(--muted);margin:1px 0;}
+.bb-boite span{display:block;font-size:12.5px;font-weight:700;margin-top:2px;}
+.bb-ligne{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;font-size:13px;color:var(--muted);}
+.bb-ligne em{font-style:normal;border-left:1px solid rgba(0,0,0,.15);padding-left:10px;margin-left:10px;}
 
-/* Récapitulatif */
-.bal-recap{position:sticky;top:78px;background:var(--white);border-radius:14px;padding:20px;}
-.bal-apercu{background:var(--bg);border-radius:10px;margin-bottom:14px;overflow:hidden;}
-.bal-apercu svg{display:block;width:100%;height:auto;}
-.bal-recap-title{font-family:'Abril Fatface',serif;font-size:1.15rem;font-weight:400;line-height:1.25;margin-bottom:10px;}
-.bal-lignes{list-style:none;font-size:12px;border-top:1px solid rgba(0,0,0,.07);}
-.bal-lignes li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid rgba(0,0,0,.07);color:var(--noir);}
-.bal-lignes li span:last-child{white-space:nowrap;font-weight:600;}
-.bal-recap-vide{font-size:12.5px;color:var(--muted);line-height:1.7;}
-.bal-qty{display:flex;justify-content:space-between;align-items:center;margin:14px 0 4px;font-size:12px;font-weight:600;}
-.bal-total{display:flex;justify-content:space-between;align-items:baseline;margin:12px 0 14px;}
-.bal-total-l{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:700;}
-.bal-total-m{font-family:'Abril Fatface',serif;font-size:1.9rem;}
-.bal-btn{width:100%;background:var(--noir);color:white;border:none;border-radius:8px;padding:15px;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;transition:background .2s;}
-.bal-btn:hover{background:var(--rose);}
-.bal-btn[disabled]{background:rgba(0,0,0,.25);cursor:not-allowed;}
-.bal-btn-sec{width:100%;background:none;border:1px solid rgba(0,0,0,.15);border-radius:8px;padding:12px;font-size:11px;color:var(--muted);margin-top:8px;}
-.bal-btn-sec:hover{border-color:var(--noir);color:var(--noir);}
-.bal-manques{list-style:none;font-size:11.5px;color:var(--rose);line-height:1.6;margin-bottom:10px;}
-.bal-note{font-size:10.5px;color:var(--muted);line-height:1.6;margin-top:12px;}
+/* Onglets palettes / perso */
+.bb-tabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid rgba(0,0,0,.15);margin:10px 0 14px;}
+.bb-tab{background:var(--white);border:none;padding:12px 6px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
+.bb-tab.on{background:#1C1A1A;color:white;}
+.bb-palettes{display:flex;flex-direction:column;gap:8px;}
+.bb-pal{display:flex;align-items:center;gap:14px;border:1px solid rgba(0,0,0,.15);background:var(--white);padding:10px 14px;text-align:left;color:var(--noir);}
+.bb-pal:hover{border-color:var(--noir);}
+.bb-pal.on{border:2px solid var(--noir);padding:9px 13px;background:#FBF7F4;}
+.bb-dots{display:flex;flex-shrink:0;}
+.bb-dots i{width:24px;height:24px;border-radius:50%;margin-left:-6px;box-shadow:0 0 0 1px rgba(0,0,0,.05);}
+.bb-dots i:first-child{margin-left:0;}
+.bb-pal b{display:block;font-family:'Abril Fatface',serif;font-weight:400;font-size:1.05rem;}
+.bb-pal small{font-size:11.5px;color:var(--muted);}
 
-/* Barre mobile */
-.bal-barre{display:none;}
-.bal-toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);background:var(--noir);color:white;border-radius:100px;padding:13px 22px;font-size:13px;opacity:0;pointer-events:none;transition:all .35s;z-index:400;white-space:nowrap;}
-.bal-toast.visible{opacity:1;transform:translate(-50%,0);pointer-events:auto;}
-.bal-toast a{color:#F4C9C9;font-weight:700;margin-left:8px;text-decoration:underline;}
+/* Pastilles couleurs */
+.bb-sws{display:grid;grid-template-columns:repeat(6,1fr);gap:12px 4px;}
+.bb-sw{background:none;border:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--muted);font-size:11px;line-height:1.2;text-align:center;}
+.bb-sw i{width:36px;height:36px;border-radius:50%;display:block;box-shadow:0 1px 3px rgba(0,0,0,.12);transition:transform .2s;outline:2px solid transparent;outline-offset:2px;}
+.bb-sw:hover i{transform:scale(1.08);}
+.bb-sw.on{color:var(--noir);font-weight:700;}
+.bb-sw.on i{outline-color:var(--noir);}
 
-@media (max-width:980px){
-  .bal-grid{grid-template-columns:1fr;}
-  .bal-recap{position:static;}
-  .bal-barre{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:150;background:var(--white);border-top:1px solid rgba(0,0,0,.08);padding:12px 18px calc(12px + env(safe-area-inset-bottom));align-items:center;justify-content:space-between;gap:14px;box-shadow:0 -6px 20px rgba(0,0,0,.05);}
-  .bal-barre-m{font-family:'Abril Fatface',serif;font-size:1.4rem;}
-  .bal-barre-l{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);}
-  .bal-barre .bal-btn{width:auto;padding:13px 20px;}
-  .bal-toast{bottom:92px;}
+/* Mylars */
+.bb-myl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.bb-myl{position:relative;border:1px solid rgba(0,0,0,.14);background:var(--white);padding:10px 4px 9px;text-align:center;color:var(--noir);transition:border-color .2s;}
+.bb-myl:hover{border-color:var(--noir);}
+.bb-myl.on{border:2px solid var(--noir);padding:9px 3px 8px;background:#FBF7F4;}
+.bb-myl.on::after{content:'';position:absolute;left:50%;bottom:-8px;width:12px;height:12px;background:#FBF7F4;border-right:2px solid var(--noir);border-bottom:2px solid var(--noir);transform:translateX(-50%) rotate(45deg);}
+.bb-myl svg{width:42px;height:42px;display:block;margin:0 auto 4px;}
+.bb-myl b{display:block;font-size:11.5px;font-weight:600;line-height:1.25;}
+.bb-myl small{display:block;font-size:10.5px;color:var(--muted);}
+.bb-myl-det{grid-column:1/-1;background:#F7F1EC;padding:18px 18px 20px;margin:4px 0 2px;}
+.bb-myl-det h3{font-family:'Abril Fatface',serif;font-weight:400;font-size:1.15rem;margin-bottom:10px;}
+.bb-myl-det p{font-size:13px;color:var(--muted);margin-bottom:12px;}
+.bb-chips{display:flex;flex-wrap:wrap;gap:8px;}
+.bb-chip{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(0,0,0,.15);background:var(--white);border-radius:100px;padding:7px 14px 7px 10px;font-size:13px;color:var(--noir);}
+.bb-chip i{width:14px;height:14px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1);}
+.bb-chip.on{border:2px solid var(--noir);padding:6px 13px 6px 9px;}
+.bb-chip em{font-style:normal;color:var(--muted);font-size:12px;}
+.bb-input,.bb-textarea{width:100%;border:1px solid rgba(0,0,0,.2);background:var(--white);padding:12px 14px;font-family:'Arimo',sans-serif;font-size:15px;color:var(--noir);outline:none;}
+.bb-input:focus,.bb-textarea:focus{border-color:var(--noir);}
+.bb-input-car{letter-spacing:4px;text-transform:uppercase;}
+.bb-textarea{resize:vertical;min-height:72px;}
+.bb-hint{font-size:12px;color:var(--muted);margin-top:6px;}
+.bb-btn-noir{background:#1C1A1A;color:white;border:none;padding:13px 22px;font-size:11.5px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin-top:14px;transition:background .2s;}
+.bb-btn-noir:hover{background:var(--rose);}
+.bb-btn-noir[disabled]{background:#9A9696;cursor:not-allowed;}
+.bb-ajoutes{margin-top:10px;}
+.bb-ajoute{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.08);}
+.bb-ajoute svg{width:30px;height:30px;flex-shrink:0;}
+.bb-ajoute-txt{flex:1;font-size:13.5px;}
+.bb-ajoute-txt small{display:block;color:var(--muted);font-size:12px;}
+.bb-x{font-size:13px;color:var(--muted);}
+
+/* Compteur */
+.bb-cpt{display:inline-flex;align-items:center;border:1px solid rgba(0,0,0,.2);}
+.bb-cpt button{width:36px;height:36px;background:var(--white);border:none;font-size:1.05rem;color:var(--noir);}
+.bb-cpt button:hover{background:#F7F1EC;}
+.bb-cpt button[disabled]{color:#ccc;cursor:default;background:var(--white);}
+.bb-cpt span{min-width:52px;text-align:center;font-size:14px;border-left:1px solid rgba(0,0,0,.12);border-right:1px solid rgba(0,0,0,.12);line-height:36px;}
+.bb-cpt-petit button{width:26px;height:26px;font-size:.9rem;}
+.bb-cpt-petit span{min-width:28px;line-height:26px;font-size:13px;}
+
+/* Lettrage */
+.bb-pills{display:flex;flex-wrap:wrap;gap:8px;}
+.bb-pill-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(0,0,0,.15);background:var(--white);border-radius:100px;padding:7px 16px;font-size:13px;color:var(--noir);}
+.bb-pill-btn.on{border:2px solid var(--noir);padding:6px 15px;}
+.bb-pill-btn .aa{font-size:18px;line-height:1;}
+
+/* Pied : récapitulatif */
+.bb-lignes{list-style:none;margin-bottom:10px;}
+.bb-lignes li{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);padding:2px 0;}
+.bb-total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;}
+.bb-total span:first-child{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;font-weight:700;}
+.bb-total span:last-child{font-family:'Abril Fatface',serif;font-size:1.9rem;}
+.bb-manque{font-size:13px;color:#A8323E;min-height:18px;margin-bottom:8px;}
+.bb-btn{width:100%;background:#1C1A1A;color:white;border:none;padding:17px;font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;transition:background .2s;}
+.bb-btn:hover{background:var(--rose);}
+.bb-btn[disabled]{background:#9A9696;cursor:not-allowed;}
+
+.bb-toast{position:fixed;left:50%;top:78px;transform:translate(-50%,-20px);background:#1C1A1A;color:white;padding:13px 22px;font-size:13px;opacity:0;pointer-events:none;transition:all .35s;z-index:400;white-space:nowrap;}
+.bb-toast.visible{opacity:1;transform:translate(-50%,0);pointer-events:auto;}
+.bb-toast a{color:#F4C9C9;font-weight:700;margin-left:10px;text-decoration:underline;}
+
+@media (max-width:1180px){ .bb{grid-template-columns:minmax(0,1fr) 420px;} }
+@media (max-width:860px){
+  .bb{display:block;height:auto;}
+  .bb-stage{position:sticky;top:59px;z-index:5;height:36vh;border-bottom:1px solid rgba(0,0,0,.06);}
+  .bb-scene{inset:0 0 34px;padding:10px;}
+  .bb-caption{font-size:12.5px;bottom:10px;left:14px;right:14px;}
+  .bb-panel{border-left:none;}
+  .bb-scroll{overflow:visible;padding:22px 18px 26px;}
+  .bb-retour{top:calc(59px + 36vh);margin:-22px -18px 16px;padding:12px 18px;width:calc(100% + 36px);}
+  .bb-foot{position:sticky;bottom:0;z-index:6;padding:12px 18px calc(14px + env(safe-area-inset-bottom));}
+  .bb-sws{grid-template-columns:repeat(4,1fr);}
+  .bb-foot-liste{display:none;}
+  .bb-foot .bb-lignes{display:none;}
+  .bb-foot .bb-total span:last-child{font-size:1.5rem;}
+  .bb-btn{padding:14px;}
+  .bb-input,.bb-textarea{font-size:16px;}
+  .bb-toast{top:auto;bottom:150px;transform:translate(-50%,20px);}
 }
-@media (max-width:600px){
-  .bal-wrap{padding:32px 16px 120px;}
-  .bal-etapes{grid-template-columns:1fr;}
-  .bal-bloc{padding:22px 16px;}
-  .bal-types{grid-template-columns:repeat(2,1fr);}
-  .bal-input,.bal-textarea,.bal-select{font-size:16px;}
-}
+@media (max-width:420px){ .bb-myl-grid{grid-template-columns:repeat(3,1fr);} }
 </style>
 <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -216,89 +263,18 @@
   </div>
 </div>
 <main class="main desktop-shifted" id="main">
-  <div class="bal-wrap">
-    <header class="bal-hero">
-      <div class="bal-eyebrow">Ballons sur-mesure</div>
-      <h1>La boutique ballons</h1>
-      <p>Guirlandes, arches, colonnes, bouquets à l'hélium ou chiffres géants : composez votre décor ballons en quelques clics et voyez le prix en direct. Chaque création terminée s'ajoute à votre sélection. Vous pouvez en créer autant que vous voulez. 🎈</p>
-    </header>
-
-    <div class="bal-etapes">
-      <div class="bal-etape"><b>1 — Composez</b>Choisissez la forme, la taille, vos couleurs et vos finitions.</div>
-      <div class="bal-etape"><b>2 — Ajoutez</b>Votre création rejoint votre sélection et le formulaire se remet à zéro pour la suivante.</div>
-      <div class="bal-etape"><b>3 — Envoyez</b>Depuis « Ma sélection », envoyez le tout avec vos autres articles pour recevoir votre devis.</div>
-    </div>
-
-    <section class="bal-crea" id="bal-crea" aria-live="polite">
-      <div class="bal-crea-head">
-        <div class="bal-crea-title" id="bal-crea-title">Vos créations ballons</div>
-        <a class="bal-crea-link" href="favoris.html">Voir ma sélection &#x2192;</a>
-      </div>
-      <div class="bal-crea-list" id="bal-crea-list"></div>
+  <div class="bb">
+    <section class="bb-stage" aria-label="Aperçu">
+      <div class="bb-scene" id="bb-scene"></div>
+      <p class="bb-caption" id="bb-caption"></p>
     </section>
-
-    <div class="bal-grid" id="bal-form">
-      <div>
-        <!-- 1. Type -->
-        <section class="bal-bloc" id="bloc-type">
-          <div class="bal-bloc-head"><span class="bal-num">01</span><h2 class="bal-bloc-title">Votre création</h2></div>
-          <p class="bal-bloc-sub">Que souhaitez-vous créer ?</p>
-          <div class="bal-types" id="bal-types"></div>
-        </section>
-
-        <!-- 2. Dimensions -->
-        <section class="bal-bloc inactif" id="bloc-dim">
-          <div class="bal-bloc-head"><span class="bal-num">02</span><h2 class="bal-bloc-title">Dimensions</h2></div>
-          <p class="bal-bloc-sub" id="dim-sub">Choisissez d'abord votre création.</p>
-          <div id="dim-contenu"></div>
-        </section>
-
-        <!-- 3. Couleurs -->
-        <section class="bal-bloc inactif" id="bloc-couleurs">
-          <div class="bal-bloc-head"><span class="bal-num">03</span><h2 class="bal-bloc-title">Couleurs</h2></div>
-          <p class="bal-bloc-sub" id="coul-sub"></p>
-          <div id="coul-contenu"></div>
-        </section>
-
-        <!-- 4. Options -->
-        <section class="bal-bloc inactif" id="bloc-options">
-          <div class="bal-bloc-head"><span class="bal-num">04</span><h2 class="bal-bloc-title">Finitions &amp; options</h2></div>
-          <p class="bal-bloc-sub">Pour un rendu encore plus personnel. Tout est facultatif.</p>
-          <div id="opt-contenu"></div>
-        </section>
-
-        <!-- 5. Détails -->
-        <section class="bal-bloc inactif" id="bloc-details">
-          <div class="bal-bloc-head"><span class="bal-num">05</span><h2 class="bal-bloc-title">Derniers détails</h2></div>
-          <p class="bal-bloc-sub">Pour que notre équipe prépare votre création au mieux.</p>
-          <div id="det-contenu"></div>
-        </section>
-      </div>
-
-      <!-- Récapitulatif -->
-      <aside class="bal-recap" id="bal-recap">
-        <div class="bal-apercu" id="bal-apercu"></div>
-        <div class="bal-recap-title" id="recap-title">Votre création</div>
-        <div id="recap-corps"><p class="bal-recap-vide">Sélectionnez un type de création pour commencer. Le prix se calcule au fur et à mesure.</p></div>
-        <div class="bal-qty" id="recap-qty" style="display:none">
-          <span>Quantité</span>
-          <div class="bal-compteur"><button type="button" onclick="changerQty(-1)" aria-label="Diminuer la quantité">&#x2212;</button><span id="qty-val">1</span><button type="button" onclick="changerQty(1)" aria-label="Augmenter la quantité">+</button></div>
-        </div>
-        <div class="bal-total"><span class="bal-total-l">Total estimé</span><span class="bal-total-m" id="recap-total">0&nbsp;€</span></div>
-        <ul class="bal-manques" id="recap-manques"></ul>
-        <button type="button" class="bal-btn" id="btn-ajouter" onclick="ajouterSelection()" disabled>Ajouter à ma sélection</button>
-        <button type="button" class="bal-btn-sec" id="btn-annuler" onclick="annulerModif()" style="display:none">Annuler la modification</button>
-        <p class="bal-note">Tarif indicatif TTC, confirmé dans votre devis. Hors livraison et installation sur place (sur devis). Les ballons sont gonflés pour votre événement et vous sont offerts ensuite ; les structures et socles sont à restituer.</p>
-      </aside>
-    </div>
+    <aside class="bb-panel">
+      <div class="bb-scroll" id="bb-scroll"></div>
+      <div class="bb-foot" id="bb-foot"></div>
+    </aside>
   </div>
 </main>
-
-<div class="bal-barre" id="bal-barre">
-  <div><div class="bal-barre-l">Total estimé</div><div class="bal-barre-m" id="barre-total">0&nbsp;€</div></div>
-  <button type="button" class="bal-btn" id="barre-btn" onclick="ajouterSelection()" disabled>Ajouter</button>
-</div>
-<div class="bal-toast" id="bal-toast" role="status"></div>
+<div class="bb-toast" id="bb-toast" role="status"></div>
 
 <script src="ballons.js"></script>
 <script>
@@ -306,280 +282,349 @@ function toggleSidebar(){var sb=document.getElementById('sidebar');var ov=docume
 function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sb-overlay').classList.remove('on');document.body.classList.remove('sb-open');}
 function toggleCats(btn){var wrap=btn.closest('.sb-axis-wrap');var cats=wrap?wrap.nextElementSibling:btn.nextElementSibling;if(cats)cats.classList.toggle('open');btn.classList.toggle('open');}
 if(window.innerWidth>860){document.getElementById('sidebar').classList.add('open');}
-function updateBadge(){
-  var favs=ballonsLireSelection();
-  document.querySelectorAll('.heart-badge').forEach(function(b){b.textContent=favs.length;b.classList.toggle('visible',favs.length>0);});
-}
+function updateBadge(){var favs=ballonsLireSelection();document.querySelectorAll('.heart-badge').forEach(function(b){b.textContent=favs.length;b.classList.toggle('visible',favs.length>0);});}
 updateBadge();
 
-var etat=ballonsEtatVide();
-var uidEnModif=null;
 var P=BALLONS_PRIX, esc=ballonsEsc, euro=ballonsEuro;
+var ORDRE=['guirlande','colonne','jumbo','bouquet'];
+// Exemples affichés dans la liste des produits
+var EXEMPLES={
+  guirlande:Object.assign(ballonsEtat('guirlande'),{taille:'2.5'}),
+  colonne:Object.assign(ballonsEtat('colonne'),{palette:'rose',couronne:{k:'chiffre',couleur:'or',texte:'1'}}),
+  jumbo:Object.assign(ballonsEtat('jumbo'),{texte:'Joyeux\nanniversaire',vinyle:'argent-paillettes'}),
+  bouquet:Object.assign(ballonsEtat('bouquet'),{mylars:[{k:'coeur',couleur:'or',n:1}]})
+};
+var vue='liste', choisi='guirlande', etat=null, uidEnModif=null;
+var ui={ouvert:null,couleur:null,texte:''};
 
-/* ── 1. Types ─────────────────────────────────────────── */
-function rendreTypes(){
-  var exemples={
-    guirlande:{type:'guirlande',couleurs:['sable','rose-poudre','blanc','or'],feuillage:true},
-    arche:{type:'arche',taille:'m',forme:'ronde',couleurs:['blanc','rose-blush','argent']},
-    colonne:{type:'colonne',hauteur:'160',sommet:'geant',couleurs:['rose-poudre','blanc','or']},
-    bouquet:{type:'bouquet',nb:'5',ruban:'tinsel',couleurs:['sauge','ivoire','or']},
-    lettres:{type:'lettres',texte:'30',tailleLettre:'86',couleurAlu:'rose-gold'}
-  };
-  document.getElementById('bal-types').innerHTML=Object.keys(BALLONS_TYPES).map(function(k){
-    var t=BALLONS_TYPES[k],ex=Object.assign(ballonsEtatVide(),exemples[k]);
-    return '<button type="button" class="bal-type'+(etat.type===k?' selected':'')+'" onclick="choisirType(\''+k+'\')">'
-      +ballonsApercuSVG(ex,'ty-'+k)
-      +'<div class="bal-type-name">'+t.label+'</div><div class="bal-type-sub">'+t.sub+'</div><div class="bal-type-prix">'+t.prixDes+'</div></button>';
-  }).join('');
+/* ── Scène & légende ──────────────────────────────────── */
+var derniereScene='';
+function rendreScene(force){
+  var e=vue==='config'?etat:EXEMPLES[choisi];
+  var svg=ballonsScene(e,'sc',true);
+  if(svg===derniereScene&&!force)return;
+  var sc=document.getElementById('bb-scene');
+  var nouveauProduit=sc.dataset.produit!==e.produit;
+  sc.innerHTML=svg;derniereScene=svg;sc.dataset.produit=e.produit;
+  if(nouveauProduit){sc.classList.remove('change');void sc.offsetWidth;sc.classList.add('change');}
+  document.getElementById('bb-caption').textContent=ballonsLegende(e);
 }
-function choisirType(k){
-  if(etat.type===k)return;
-  var garder={couleurs:etat.couleurs,carteBlanche:etat.carteBlanche,couleurAutre:etat.couleurAutre,lieu:etat.lieu,notes:etat.notes};
-  etat=Object.assign(ballonsEtatVide(),garder,{type:k});
-  if(k==='colonne'||k==='lettres')etat.qty=k==='colonne'?2:1;
-  rendreTout();
-  if(window.innerWidth<=980)document.getElementById('bloc-dim').scrollIntoView({behavior:'smooth',block:'start'});
+
+/* ── Vue liste ────────────────────────────────────────── */
+function rendreListe(){
+  var h='<div class="bb-eyebrow">Boutique ballons</div><h1 class="bb-h1">Choisissez vos ballons</h1>'
+    +'<p class="bb-intro">Réalisés sur commande pour votre événement, à retirer chez nous ou livrés sur devis.</p><div class="bb-prods">';
+  ORDRE.forEach(function(k){
+    var p=BALLONS_PRODUITS[k];
+    h+='<button type="button" class="bb-prod'+(choisi===k?' on':'')+'" onclick="cliquerProduit(\''+k+'\')">'
+      +'<span class="bb-thumb">'+ballonsScene(EXEMPLES[k],'th-'+k,false)+'</span>'
+      +'<span class="bb-prod-txt"><span class="bb-prod-nom" style="display:block">'+p.nom+'</span><span class="bb-prod-court">'+p.court+'</span></span>'
+      +'<span class="bb-prod-prix">Dès '+euro(p.des)+'</span></button>';
+  });
+  h+='</div><p class="bb-aide">Envie qu\'on imagine et installe tout pour vous ? <a href="contact.html">Parlons de votre décor ballons</a></p>';
+  var creas=ballonsLireSelection().filter(function(f){return f.type==='ballon'&&f.ballon&&f.ballon.produit;});
+  if(creas.length){
+    h+='<div class="bb-crea" id="bb-crea"><div class="bb-crea-head"><span class="bb-crea-titre">'+(creas.length>1?'Vos '+creas.length+' créations':'Votre création')+'</span><a class="bb-crea-lien" href="favoris.html">Ma sélection &#x2192;</a></div>';
+    creas.forEach(function(f){
+      h+='<div class="bb-crea-item"><span class="bb-thumb">'+ballonsScene(f.ballon,'cr-'+f.uid,false)+'</span><div class="bb-crea-info"><div class="bb-crea-nom">'+esc(f.name)+'</div><div class="bb-crea-prix">'+(f.qty>1?f.qty+' × ':'')+euro(f.prix)+'<button type="button" class="bb-lien" onclick="modifierCreation(\''+f.uid+'\')">Modifier</button><button type="button" class="bb-lien" onclick="retirerCreation(\''+f.uid+'\')">Retirer</button></div></div></div>';
+    });
+    h+='</div>';
+  }
+  document.getElementById('bb-scroll').innerHTML=h;
+  var p=BALLONS_PRODUITS[choisi],foot=document.getElementById('bb-foot');
+  foot.className='bb-foot bb-foot-liste';
+  foot.innerHTML='<div class="bb-teaser-des">Dès '+euro(p.des)+'</div><div class="bb-teaser-nom">'+p.nom+'</div><p class="bb-teaser-txt">'+p.long+'</p><button type="button" class="bb-btn" onclick="ouvrirConfig(\''+choisi+'\')">Personnaliser</button>';
+}
+function cliquerProduit(k){
+  if(choisi===k||window.innerWidth<=860){ouvrirConfig(k);return;}
+  choisi=k;rendreListe();rendreScene();
+}
+function ouvrirConfig(k){
+  vue='config';choisi=k;
+  if(!uidEnModif)etat=ballonsEtat(k);
+  ui={ouvert:null,couleur:null,texte:''};
+  rendreConfig(true);rendreScene();
+}
+function retourListe(){
+  vue='liste';uidEnModif=null;
+  if(history.replaceState)history.replaceState(null,'',location.pathname);
+  rendreListe();rendreScene();
+  document.getElementById('bb-scroll').scrollTop=0;
 }
 
 /* ── Composants ───────────────────────────────────────── */
-function choixHtml(champ,obj,avecPrix,suffixe){
-  return '<div class="bal-choix">'+Object.keys(obj).map(function(k){
-    var o=obj[k],prix='';
-    if(avecPrix&&typeof o.prix==='number'&&o.prix>0)prix=(champ==='sommet'?'+ ':'')+euro(o.prix)+(suffixe||'');
-    else if(avecPrix&&o.coef!==undefined)prix=o.coef===1?'Prix plein':'−'+Math.round((1-o.coef)*100)+'&nbsp;%';
-    return '<button type="button" class="bal-opt'+(String(etat[champ])===k?' selected':'')+'" onclick="setChamp(\''+champ+'\',\''+k+'\')">'
-      +'<span class="bal-opt-l">'+o.label+'</span>'+(o.sub?'<span class="bal-opt-s">'+o.sub+'</span>':'')+(prix?'<span class="bal-opt-p">'+prix+'</span>':'')+'</button>';
+function section(num,titre,statut,contenu,sous,id){
+  return '<section class="bb-sec"><div class="bb-sec-head"><span class="bb-num">0'+num+'</span><h2>'+titre+'</h2><span class="bb-statut"'+(id?' id="'+id+'"':'')+'>'+statut+'</span></div>'
+    +(sous?'<p class="bb-sous">'+sous+'</p>':'')+contenu+'</section>';
+}
+function compteur(champ,min,max,suffixe,petit,appel){
+  var v=etat[champ];
+  appel=appel||'pas';
+  return '<span class="bb-cpt'+(petit?' bb-cpt-petit':'')+'"><button type="button" onclick="'+appel+'(\''+champ+'\',-1,'+min+','+max+')"'+(v<=min?' disabled':'')+' aria-label="Moins">&#x2212;</button><span>'+String(v).replace('.',',')+(suffixe||'')+'</span><button type="button" onclick="'+appel+'(\''+champ+'\',1,'+min+','+max+')"'+(v>=max?' disabled':'')+' aria-label="Plus">+</button></span>';
+}
+function pas(champ,d,min,max){
+  var step=champ==='longueur'?P.guirlande.tailles.plus.pas:1;
+  etat[champ]=Math.max(min,Math.min(max,Math.round((etat[champ]+d*step)*10)/10));
+  rendreConfig();
+}
+function set(champ,val){etat[champ]=val;rendreConfig();}
+function nuancier(selection,max,appel){
+  var sel=Array.isArray(selection)?selection:[selection];
+  return '<div class="bb-sws">'+BALLONS_COULEURS.map(function(c){
+    var on=sel.indexOf(c.k)>=0;
+    return '<button type="button" class="bb-sw'+(on?' on':'')+'" onclick="'+appel+'(\''+c.k+'\')" aria-pressed="'+on+'"><i style="background:'+ballonsSwatchCss(c)+'"></i>'+c.nom+'</button>';
   }).join('')+'</div>';
-}
-function setChamp(champ,val){etat[champ]=val;rendreTout();}
-function compteurHtml(champ,max){
-  return '<div class="bal-compteur" onclick="event.stopPropagation()"><button type="button" onclick="pas(\''+champ+'\',-1,'+max+')" aria-label="Moins">&#x2212;</button><span>'+etat[champ]+'</span><button type="button" onclick="pas(\''+champ+'\',1,'+max+')" aria-label="Plus">+</button></div>';
-}
-function pas(champ,d,max){etat[champ]=Math.max(0,Math.min(max,(etat[champ]||0)+d));rendreTout();}
-
-/* ── 2. Dimensions ────────────────────────────────────── */
-function rendreDimensions(){
-  var sub=document.getElementById('dim-sub'),c=document.getElementById('dim-contenu');
-  var t=etat.type,h='';
-  if(!t){sub.textContent='Choisissez d\'abord votre création.';c.innerHTML='';return;}
-  if(t==='guirlande'){
-    sub.textContent='La longueur se mesure d\'un bout à l\'autre de la guirlande, une fois posée.';
-    h='<div class="bal-range-val" id="long-val">'+ballonsMetres(etat.longueur)+'</div>'
-      +'<div class="bal-range-sub">'+euro(P.guirlande.parMetre)+' le mètre · soit '+euro(P.guirlande.parMetre*etat.longueur)+'</div>'
-      +'<input class="bal-range" type="range" min="'+P.guirlande.minM+'" max="'+P.guirlande.maxM+'" step="'+P.guirlande.pas+'" value="'+etat.longueur+'" oninput="setLongueur(this.value)" aria-label="Longueur en mètres">'
-      +'<div class="bal-range-labels"><span>'+ballonsMetres(P.guirlande.minM)+'</span><span>'+ballonsMetres(P.guirlande.maxM)+'</span></div>'
-      +'<div class="bal-aide">💡 Repères : 2 à 3 m pour habiller une table d\'honneur ou un buffet, 4 à 6 m pour encadrer un backdrop, 8 m et plus pour une entrée de salle.</div>';
-  } else if(t==='arche'){
-    sub.textContent='Livrée montée sur sa structure, prête à poser.';
-    h='<label class="bal-label">Forme</label>'+choixHtml('forme',P.arche.formes,true)
-      +'<label class="bal-label">Taille</label>'+choixHtml('taille',P.arche.tailles,true);
-  } else if(t==='colonne'){
-    sub.textContent='Chaque colonne est montée sur un socle lesté. On les commande souvent par deux, de part et d\'autre d\'une entrée.';
-    h='<label class="bal-label">Hauteur</label>'+choixHtml('hauteur',P.colonne.hauteurs,true)
-      +'<label class="bal-label">Sommet</label>'+choixHtml('sommet',P.colonne.sommets,true);
-  } else if(t==='bouquet'){
-    sub.textContent='Ballons à l\'hélium, attachés à un poids étoile doré.';
-    h='<label class="bal-label">Nombre de ballons</label>'+choixHtml('nb',P.bouquet.tailles,true)
-      +'<label class="bal-label">Attache</label>'+choixHtml('ruban',P.bouquet.rubans,false);
-  } else if(t==='lettres'){
-    sub.textContent='Un âge, un prénom, des initiales… Le prix dépend du nombre de caractères (espaces non compris).';
-    h='<label class="bal-label">Chiffre(s) ou mot</label>'
-      +'<input class="bal-input bal-input-lettres" type="text" maxlength="20" placeholder="Ex. 30, LOVE, EMMA" value="'+esc(etat.texte)+'" oninput="setTexte(this.value)">'
-      +'<div class="bal-compte" id="compte-lettres"></div>'
-      +'<label class="bal-label">Taille</label>'+choixHtml('tailleLettre',P.lettres.tailles,true,' / caractère');
-  }
-  c.innerHTML=h;
-  majCompteLettres();
-}
-function setLongueur(v){
-  etat.longueur=parseFloat(v);
-  document.getElementById('long-val').textContent=ballonsMetres(etat.longueur);
-  document.querySelector('#dim-contenu .bal-range-sub').textContent=euro(P.guirlande.parMetre)+' le mètre · soit '+euro(P.guirlande.parMetre*etat.longueur);
-  rendreOptions();rendreRecap();
-}
-function setTexte(v){etat.texte=v;majCompteLettres();rendreRecap();}
-function majCompteLettres(){
-  var el=document.getElementById('compte-lettres');if(!el)return;
-  var n=ballonsNbCaracteres(etat.texte),max=P.lettres.maxCaracteres;
-  el.textContent=n+' caractère'+(n>1?'s':'')+' · '+max+' maximum';
-  el.style.color=n>max?'var(--rose)':'';
-}
-
-/* ── 3. Couleurs ──────────────────────────────────────── */
-function rendreCouleurs(){
-  var sub=document.getElementById('coul-sub'),c=document.getElementById('coul-contenu'),t=etat.type;
-  if(!t){sub.textContent='';c.innerHTML='';return;}
-  if(t==='lettres'){
-    sub.textContent='Couleur des ballons aluminium.';
-    c.innerHTML='<div class="bal-palette">'+BALLONS_COULEURS_ALU.map(function(col){
-      return '<div class="bal-sw-wrap"><button type="button" class="bal-sw'+(etat.couleurAlu===col.k?' selected':'')+'" style="background:'+ballonsSwatchCss(col)+'" onclick="setChamp(\'couleurAlu\',\''+col.k+'\')" title="'+col.nom+'" aria-label="'+col.nom+'"></button><div class="bal-sw-legende">'+col.nom+'</div></div>';
-    }).join('')+'</div>';
-    return;
-  }
-  sub.innerHTML='Jusqu\'à '+BALLONS_MAX_COULEURS+' couleurs, dans l\'ordre de dominance. Les chromés ajoutent '+Math.round(P.supplementChrome*100)+'&nbsp;% au prix de la base.';
-  var h='<div class="bal-palette"'+(etat.carteBlanche?' style="opacity:.35;pointer-events:none"':'')+'>'+BALLONS_COULEURS.map(function(col){
-    var i=etat.couleurs.indexOf(col.k);
-    return '<div class="bal-sw-wrap"><button type="button" class="bal-sw'+(i>=0?' selected':'')+'" style="background:'+ballonsSwatchCss(col)+'" onclick="basculerCouleur(\''+col.k+'\')" title="'+col.nom+'" aria-label="'+col.nom+'" aria-pressed="'+(i>=0)+'">'+(i>=0?'<span class="bal-sw-n">'+(i+1)+'</span>':'')+'</button><div class="bal-sw-legende">'+col.nom+'</div></div>';
-  }).join('')+'</div>';
-  h+='<div class="bal-chips">'+(etat.carteBlanche?'':etat.couleurs.map(function(k){var col=ballonsCouleur(k);return '<span class="bal-chip"><i style="background:'+ballonsSwatchCss(col)+'"></i>'+col.nom+'<button type="button" onclick="basculerCouleur(\''+k+'\')" aria-label="Retirer '+col.nom+'">&#x2715;</button></span>';}).join(''))+'</div>';
-  h+='<div class="bal-carte'+(etat.carteBlanche?' bal-on':'')+'" onclick="setChamp(\'carteBlanche\','+(!etat.carteBlanche)+')"><span class="bal-check">'+(etat.carteBlanche?'✓':'')+'</span>Je ne sais pas encore, je laisse Réunis composer une palette harmonieuse</div>';
-  h+='<label class="bal-label">Ambiance, inspiration ou teinte précise (facultatif)</label><input class="bal-input" type="text" placeholder="Ex. assorti à mon faire-part, tons terracotta et crème…" value="'+esc(etat.couleurAutre)+'" oninput="etat.couleurAutre=this.value">';
-  c.innerHTML=h;
 }
 function basculerCouleur(k){
+  var max=etat.produit==='bouquet'?P.bouquet.couleursMax:(etat.produit==='colonne'?P.colonne.persoMax:P.guirlande.persoMax);
   var i=etat.couleurs.indexOf(k);
   if(i>=0)etat.couleurs.splice(i,1);
+  else{if(etat.couleurs.length>=max){toast('Maximum '+max+' couleurs : retirez-en une pour en choisir une autre.');return;}etat.couleurs.push(k);}
+  rendreConfig();
+}
+function blocCouleursPalette(){
+  var produit=etat.produit,supp=produit==='colonne'?P.colonne.perso:(etat.taille==='plus'?P.guirlande.persoSurMesure:P.guirlande.perso);
+  var max=produit==='colonne'?P.colonne.persoMax:P.guirlande.persoMax;
+  var h='<div class="bb-tabs"><button type="button" class="bb-tab'+(etat.modeCouleur==='palette'?' on':'')+'" onclick="set(\'modeCouleur\',\'palette\')">Nos palettes</button><button type="button" class="bb-tab'+(etat.modeCouleur==='perso'?' on':'')+'" onclick="set(\'modeCouleur\',\'perso\')">Personnalisée +'+euro(supp)+'</button></div>';
+  if(etat.modeCouleur==='palette'){
+    h+='<div class="bb-palettes">'+BALLONS_PALETTES[produit].map(function(p){
+      return '<button type="button" class="bb-pal'+(etat.palette===p.k?' on':'')+'" onclick="set(\'palette\',\''+p.k+'\')"><span class="bb-dots">'+p.c.map(function(k){return '<i style="background:'+ballonsSwatchCss(ballonsCouleur(k))+'"></i>';}).join('')+'</span><span><b>'+p.nom+'</b><small>'+ballonsNomsCouleurs(p.c)+'</small></span></button>';
+    }).join('')+'</div>';
+  } else {
+    h+='<p class="bb-sous">Jusqu\'à '+max+' couleurs.</p>'+nuancier(etat.couleurs,max,'basculerCouleur');
+  }
+  var statut=etat.modeCouleur==='palette'?(ballonsPalette(produit,etat.palette)||{}).nom:etat.couleurs.length+' sur '+max+' couleurs';
+  return {html:h,statut:statut};
+}
+
+/* ── Mylars ───────────────────────────────────────────── */
+// mode « ajout » (guirlande, bouquet) ou « couronne » (colonne)
+function grilleMylars(mode){
+  var sel=mode==='couronne'?(etat.couronne||{}).k:ui.ouvert;
+  var tuiles=BALLONS_MYLARS.map(function(d,i){
+    var ex={k:d.k,couleur:d.couleurs?d.couleurs[0]:'',texte:d.saisie==='chiffre'?'0':(d.saisie==='lettre'?'A':'')};
+    return '<button type="button" class="bb-myl'+(sel===d.k?' on':'')+'" onclick="choisirMylar(\''+mode+'\',\''+d.k+'\')"><span>'+ballonsIconeMylar(ex,'g'+i)+'</span><b>'+d.nom+'</b><small>'+d.taille+'</small></button>';
+  });
+  var idx=-1;BALLONS_MYLARS.forEach(function(d,i){if(d.k===sel)idx=i;});
+  if(idx>=0){
+    var col=window.innerWidth<=420?3:4,fin=Math.min(tuiles.length-1,Math.floor(idx/col)*col+col-1);
+    tuiles.splice(fin+1,0,detailMylar(mode,BALLONS_MYLARS[idx]));
+  }
+  return '<div class="bb-myl-grid">'+tuiles.join('')+'</div>';
+}
+function detailMylar(mode,d){
+  var cour=mode==='couronne'?etat.couronne:null;
+  var couleur=cour?cour.couleur:ui.couleur, texte=cour?cour.texte:ui.texte;
+  var h='<div class="bb-myl-det"><h3>'+d.nom+' · '+d.taille+'</h3>';
+  if(d.couleurs){
+    h+='<div class="bb-chips">'+d.couleurs.map(function(c){
+      return '<button type="button" class="bb-chip'+(couleur===c?' on':'')+'" onclick="couleurMylar(\''+mode+'\',\''+c+'\')"><i style="background:'+ballonsFoilCss(c)+'"></i>'+BALLONS_FOIL[c].nom+'</button>';
+    }).join('')+'</div>';
+  } else if(d.saisie==='perso'){
+    h+='<p>Réalisé sur demande : forme, couleur ou texte, dites-nous tout. Le tarif est confirmé dans votre devis.</p>';
+  } else {
+    h+='<p>Motif imprimé : couleurs comme sur l\'aperçu.</p>';
+  }
+  if(d.saisie){
+    var max=maxCaracteres(mode,d);
+    var lib=d.saisie==='chiffre'?'Chiffre(s)':(d.saisie==='lettre'?'Lettre(s)':'Votre idée');
+    h+='<label class="bb-label">'+lib+'</label>';
+    if(d.saisie==='perso')h+='<textarea class="bb-textarea" maxlength="80" placeholder="Ex. un ballon fusée argent, un prénom…" oninput="saisieMylar(\''+mode+'\',this)">'+esc(texte)+'</textarea>';
+    else h+='<input class="bb-input bb-input-car" type="text" inputmode="'+(d.saisie==='chiffre'?'numeric':'text')+'" maxlength="'+Math.max(1,max)+'" placeholder="Ex. '+(d.saisie==='chiffre'?'30':'LOU')+'" value="'+esc(texte)+'" oninput="saisieMylar(\''+mode+'\',this)">'
+      +'<p class="bb-hint">Jusqu\'à '+Math.max(1,max)+' '+(d.saisie==='chiffre'?'chiffre':'lettre')+(max>1?'s':'')+', un ballon de 80 cm par caractère.</p>';
+  }
+  if(mode==='ajout')h+='<button type="button" class="bb-btn-noir" id="btn-mylar" onclick="ajouterMylar()"></button>';
+  return h+'</div>';
+}
+function maxCaracteres(mode,d){
+  if(mode==='couronne')return d.saisie==='lettre'?3:P.colonne.chiffresMax;
+  return Math.min(3,ballonsMylarsMax(etat)-ballonsNbMylars(etat));
+}
+function choisirMylar(mode,k){
+  var d=ballonsMylar(k);
+  if(mode==='couronne'){
+    var ancien=etat.couronne||{};
+    etat.couronne={k:k,couleur:d.couleurs?(d.couleurs.indexOf(ancien.couleur)>=0?ancien.couleur:d.couleurs[0]):'',texte:(ancien.k===k?ancien.texte:(d.saisie==='chiffre'?'1':''))};
+  } else {
+    if(ui.ouvert===k){ui.ouvert=null;}
+    else ui={ouvert:k,couleur:d.couleurs?d.couleurs[0]:'',texte:''};
+  }
+  rendreConfig();
+}
+function couleurMylar(mode,c){
+  if(mode==='couronne')etat.couronne.couleur=c;else ui.couleur=c;
+  rendreConfig();
+}
+function saisieMylar(mode,el){
+  var d=ballonsMylar(mode==='couronne'?etat.couronne.k:ui.ouvert);
+  var v=el.value;
+  if(d.saisie==='chiffre')v=v.replace(/\D/g,'');
+  if(d.saisie==='lettre')v=v.replace(/[^A-Za-zÀ-ÿ&]/g,'').toUpperCase();
+  if(d.saisie!=='perso'){v=v.slice(0,Math.max(1,maxCaracteres(mode,d)));if(el.value!==v)el.value=v;}
+  if(mode==='couronne'){etat.couronne.texte=v;majLegere();}
+  else{ui.texte=v;majBoutonMylar();}
+}
+function majBoutonMylar(){
+  var b=document.getElementById('btn-mylar');if(!b)return;
+  var d=ballonsMylar(ui.ouvert),reste=ballonsMylarsMax(etat)-ballonsNbMylars(etat);
+  var places=d.saisie&&d.saisie!=='perso'?ui.texte.length:1;
+  var complet=etat.produit==='guirlande'?'Guirlande complète':'Bouquet complet';
+  if(reste<=0){b.disabled=true;b.textContent=complet;}
+  else if(d.saisie&&!String(ui.texte).trim()){b.disabled=true;b.textContent=d.saisie==='perso'?'Décrivez pour ajouter':'Saisissez pour ajouter';}
+  else if(places>reste){b.disabled=true;b.textContent='Trop de caractères';}
+  else{b.disabled=false;b.textContent=places>1?'Ajouter '+places+' mylars':'Ajouter le mylar';}
+}
+function ajouterMylar(){
+  var d=ballonsMylar(ui.ouvert);if(!d)return;
+  if(d.saisie){etat.mylars.push({k:d.k,couleur:ui.couleur,texte:ui.texte,n:1});}
   else{
-    if(etat.couleurs.length>=BALLONS_MAX_COULEURS){toast('Maximum '+BALLONS_MAX_COULEURS+' couleurs : retirez-en une pour en ajouter une autre.');return;}
-    etat.couleurs.push(k);
+    var deja=null;etat.mylars.forEach(function(m){if(m.k===d.k&&m.couleur===ui.couleur)deja=m;});
+    if(deja)deja.n=(deja.n||1)+1;else etat.mylars.push({k:d.k,couleur:ui.couleur,n:1});
   }
-  rendreTout();
+  ui.texte='';
+  rendreConfig();
+}
+function qtyMylar(i,dlt){
+  var m=etat.mylars[i];if(!m)return;
+  if(dlt>0&&ballonsNbMylars(etat)>=ballonsMylarsMax(etat))return;
+  m.n=Math.max(1,(m.n||1)+dlt);rendreConfig();
+}
+function retirerMylar(i){etat.mylars.splice(i,1);rendreConfig();}
+function listeMylars(){
+  if(!etat.mylars.length)return '';
+  var plein=ballonsNbMylars(etat)>=ballonsMylarsMax(etat);
+  return '<div class="bb-ajoutes">'+etat.mylars.map(function(m,i){
+    var d=ballonsMylar(m.k),ctrl;
+    if(d.saisie&&d.saisie!=='perso')ctrl='<span class="bb-x">'+ballonsPlacesMylar(m)+'×</span>';
+    else if(d.saisie==='perso')ctrl='';
+    else ctrl='<span class="bb-cpt bb-cpt-petit"><button type="button" onclick="qtyMylar('+i+',-1)"'+((m.n||1)<=1?' disabled':'')+' aria-label="Moins">&#x2212;</button><span>'+(m.n||1)+'</span><button type="button" onclick="qtyMylar('+i+',1)"'+(plein?' disabled':'')+' aria-label="Plus">+</button></span>';
+    return '<div class="bb-ajoute">'+ballonsIconeMylar(m,'aj'+i)+'<div class="bb-ajoute-txt">'+esc(ballonsLibelleMylar(m))+'<small>'+esc(ballonsSousLibelleMylar(m))+'</small></div>'+ctrl+'<button type="button" class="bb-lien" onclick="retirerMylar('+i+')">Retirer</button></div>';
+  }).join('')+'</div>';
 }
 
-/* ── 4. Options ───────────────────────────────────────── */
-function rendreOptions(){
-  var c=document.getElementById('opt-contenu'),t=etat.type;
-  if(!t){c.innerHTML='';return;}
-  var d=ballonsOptionsDispo(t),h='<div class="bal-options">';
-  function ligne(champ,titre,detail,prix){
-    var on=!!etat[champ];
-    return '<div class="bal-option'+(on?' bal-on':'')+'" onclick="setChamp(\''+champ+'\','+(!on)+')"><span class="bal-check">'+(on?'✓':'')+'</span><span class="bal-option-txt">'+titre+'<small>'+detail+'</small></span><span class="bal-option-prix">'+prix+'</span></div>';
+/* ── Vue configuration ────────────────────────────────── */
+function rendreConfig(hautDePage){
+  var sc=document.getElementById('bb-scroll'),pos=sc.scrollTop,winPos=window.scrollY;
+  var p=BALLONS_PRODUITS[etat.produit],h='';
+  h+='<button type="button" class="bb-retour" onclick="retourListe()">&#x2039;&nbsp; '+(uidEnModif?'Annuler la modification':'Tous les produits')+'</button>';
+  h+='<h1 class="bb-h1">'+p.nom+'</h1><span class="bb-pill">'+BALLONS_INFO+'</span>';
+  var e=etat,n=1;
+  if(e.produit==='guirlande'){
+    var T=P.guirlande.tailles;
+    var boites='<div class="bb-boites">'+['2','2.5','3.5','plus'].map(function(k){
+      var prix=k==='plus'?euro(T.plus.parMetre*(e.taille==='plus'?e.longueur:T.plus.min))+(e.taille==='plus'?'':'+'):euro(T[k].prix);
+      return '<button type="button" class="bb-boite'+(e.taille===k?' on':'')+'" onclick="set(\'taille\',\''+k+'\')"><b>'+T[k].label+'</b><span>'+prix+'</span></button>';
+    }).join('')+'</div>';
+    if(e.taille==='plus')boites+='<div class="bb-ligne"><span>Longueur<em>'+euro(T.plus.parMetre)+' le mètre</em></span>'+compteur('longueur',T.plus.min,T.plus.max,'&nbsp;m')+'</div>';
+    h+=section(n++,'Taille',e.taille==='plus'?ballonsMetres(e.longueur):T[e.taille].label,boites);
+    var c=blocCouleursPalette();h+=section(n++,'Couleurs',c.statut,c.html);
+    var nm=ballonsNbMylars(e),mx=ballonsMylarsMax(e);
+    h+=section(n++,'Ballons aluminium',nm?nm+' ajouté'+(nm>1?'s':''):'Facultatif',grilleMylars('ajout')+listeMylars(),
+      euro(P.guirlande.mylar)+' pièce, jusqu\'à '+mx+' sur une guirlande de '+(e.taille==='plus'?ballonsMetres(e.longueur):T[e.taille].label)+' (un chiffre compte pour un ballon).');
   }
-  function prixOpt(o){var pu=P.options[o][t];return t==='guirlande'?'+ '+euro(pu)+' / m':'+ '+euro(pu);}
-  if(d.feuillage)h+=ligne('feuillage','Feuillage eucalyptus','Branches glissées entre les ballons pour un effet bohème',prixOpt('feuillage'));
-  if(d.fleurs)h+=ligne('fleurs','Fleurs séchées & pampas','Touches naturelles, ton sur ton',prixOpt('fleurs'));
-  if(d.confettis)h+=ligne('confettis','Ballons confettis','Un ballon sur trois transparent à confettis dorés','+ '+euro(P.bouquet.confettis));
-  if(d.geant){
-    h+='<div class="bal-option'+(etat.geant?' bal-on':'')+'" style="cursor:default"><span class="bal-option-txt">Ballons géants 90 cm<small>Pour donner du volume et de la profondeur</small></span><span class="bal-option-prix">'+euro(P.options.geant)+' / u</span>'+compteurHtml('geant',10)+'</div>';
+  if(e.produit==='colonne'){
+    var c2=blocCouleursPalette();h+=section(n++,'Couleurs',c2.statut,c2.html);
+    var dc=ballonsMylar((e.couronne||{}).k);
+    h+=section(n++,'Couronne',dc?dc.nom:'À choisir',grilleMylars('couronne'),'Obligatoire. Un ballon aluminium posé au sommet de la colonne, inclus dans le prix.');
+    h+=section(n++,'Quantité',e.qty,'<div class="bb-ligne"><span>Colonnes</span>'+compteur('qty',1,P.colonne.qtyMax)+'</div>','On les commande souvent par deux, de chaque côté d\'une entrée.');
   }
-  if(d.message){
-    h+='<div class="bal-option'+(etat.message?' bal-on':'')+'" style="cursor:default"><span class="bal-option-txt">Ballon personnalisé<small>Prénom, date ou petit mot en lettrage vinyle</small></span><span class="bal-option-prix">'+euro(P.options.message)+' / u</span>'+compteurHtml('message',10)+'</div>';
-    h+='<div class="bal-sous'+(etat.message?' visible':'')+'"><input class="bal-input" type="text" maxlength="60" placeholder="Texte à inscrire, ex. « Joyeux anniversaire Lou »" value="'+esc(etat.messageTexte)+'" oninput="etat.messageTexte=this.value;rendreRecap()"></div>';
+  if(e.produit==='jumbo'){
+    var cb=ballonsCouleur(e.couleurBallon);
+    h+=section(n++,'Couleur du ballon',cb?cb.nom:'',nuancier(e.couleurBallon,1,'choisirCouleurBallon'));
+    var nbCar=String(e.texte||'').replace(/\n/g,'').length;
+    var txt='<label class="bb-label">Texte<small>2 lignes, '+P.jumbo.caracteresMax+' caractères maximum</small></label>'
+      +'<textarea class="bb-textarea" rows="2" placeholder="Ex. Joyeux anniversaire" oninput="saisieTexte(this)">'+esc(e.texte)+'</textarea>'
+      +'<label class="bb-label">Lettrage</label><div class="bb-pills">'+Object.keys(BALLONS_LETTRAGES).map(function(k){var l=BALLONS_LETTRAGES[k];return '<button type="button" class="bb-pill-btn'+(e.lettrage===k?' on':'')+'" onclick="set(\'lettrage\',\''+k+'\')"><span class="aa" style="font-family:'+l.font.replace(/"/g,'')+';font-weight:'+l.poids+'">Aa</span>'+l.nom+'</button>';}).join('')+'</div>'
+      +'<label class="bb-label">Couleur du vinyle</label><div class="bb-chips">'+BALLONS_VINYLES.map(function(v){
+        var fond=v.metal||v.paillettes?ballonsFoilCss(v.k.indexOf('or')===0?'or':'argent'):v.hex;
+        return '<button type="button" class="bb-chip'+(e.vinyle===v.k?' on':'')+'" onclick="set(\'vinyle\',\''+v.k+'\')"><i style="background:'+fond+'"></i>'+v.nom+(v.special?' <em>+'+euro(P.jumbo.vinyleSpecial)+'</em>':'')+'</button>';
+      }).join('')+'</div>';
+    h+=section(n++,'Votre texte',nbCar+'/'+P.jumbo.caracteresMax,txt,'','st-texte');
+    h+=section(n++,'Pompon','Inclus','','Notre équipe assortit le pompon à la couleur de votre ballon et de votre lettrage.');
+    h+=section(n++,'Quantité',e.qty,'<div class="bb-ligne"><span>Ballons géants</span>'+compteur('qty',1,P.jumbo.qtyMax)+'</div>',euro(P.jumbo.premier)+' pour le premier ballon géant de votre commande, '+euro(P.jumbo.suivant)+' pour chacun des suivants.');
   }
-  if(!d.feuillage&&!d.fleurs&&!d.geant&&!d.message&&!d.confettis)h+='<p class="bal-recap-vide">Pas d\'option pour cette création : tout est déjà inclus. Les ballons de 86 cm et 1 m sont livrés gonflés à l\'hélium avec leur lest.</p>';
-  c.innerHTML=h+'</div>';
+  if(e.produit==='bouquet'){
+    var B=P.bouquet.tailles;
+    h+=section(n++,'Taille',B[e.taille].label,'<div class="bb-boites">'+Object.keys(B).map(function(k){
+      return '<button type="button" class="bb-boite'+(e.taille===k?' on':'')+'" onclick="changerTailleBouquet(\''+k+'\')"><b>'+B[k].label+'</b><small>'+B[k].sub+'</small><span>'+euro(B[k].prix)+'</span></button>';
+    }).join('')+'</div>');
+    h+=section(n++,'Couleurs',e.couleurs.length+' sur '+P.bouquet.couleursMax,nuancier(e.couleurs,P.bouquet.couleursMax,'basculerCouleur'),'Jusqu\'à '+P.bouquet.couleursMax+' couleurs.');
+    var inc=B[e.taille].mylars,nb=ballonsNbMylars(e);
+    var st=inc?(nb<=inc?nb+' sur '+inc+' inclus':inc+' inclus + '+(nb-inc)):(nb?nb+' ajouté'+(nb>1?'s':''):'Facultatif');
+    h+=section(n++,'Ballons aluminium',st,grilleMylars('ajout')+listeMylars(),(inc?inc+' inclus. ':'Aucun inclus dans le format mini. ')+'Mylars supplémentaires : '+euro(P.bouquet.mylar)+' pièce.');
+    h+=section(n++,'Ballons latex en plus',e.latexPlus?'+'+e.latexPlus:'—','<div class="bb-ligne"><span>'+euro(P.bouquet.latex)+' pièce</span>'+compteur('latexPlus',0,P.bouquet.latexMax)+'</div>');
+  }
+  sc.innerHTML=h;
+  if(hautDePage){sc.scrollTop=0;}else{sc.scrollTop=pos;if(window.innerWidth<=860)window.scrollTo(0,winPos);}
+  majBoutonMylar();
+  rendreFootConfig();rendreScene();
 }
-
-/* ── 5. Détails ───────────────────────────────────────── */
-function rendreDetails(){
-  var c=document.getElementById('det-contenu'),t=etat.type;
-  if(!t){c.innerHTML='';return;}
-  var h='<label class="bal-label">Lieu</label>'+choixHtml('lieu',{'Intérieur':{label:'Intérieur'},'Extérieur':{label:'Extérieur',sub:'Tenue plus courte au soleil et au vent'}},false);
-  if(t==='guirlande'){
-    var sup={'Sur un backdrop Réunis':{label:'Sur un backdrop',sub:'Loué chez Réunis'},'Au mur ou sur une structure existante':{label:'Au mur',sub:'Ou sur une structure du lieu'},'Sur une table ou un buffet':{label:'Sur une table',sub:'Table d\'honneur, buffet…'},'À définir ensemble':{label:'Je ne sais pas',sub:'On en parle ensemble'}};
-    h+='<label class="bal-label">Où sera-t-elle installée ?</label>'+choixHtml('support',sup,false);
+function choisirCouleurBallon(k){etat.couleurBallon=k;rendreConfig();}
+function changerTailleBouquet(k){etat.taille=k;rendreConfig();}
+function saisieTexte(el){
+  var lignes=el.value.split('\n');
+  if(lignes.length>2){lignes=lignes.slice(0,2);}
+  var v=lignes.join('\n');
+  if(v.replace(/\n/g,'').length>P.jumbo.caracteresMax){
+    var out='',cpt=0;for(var i=0;i<v.length&&cpt<P.jumbo.caracteresMax;i++){out+=v[i];if(v[i]!=='\n')cpt++;}v=out;
   }
-  h+='<label class="bal-label">Précisions (facultatif)</label><textarea class="bal-textarea" placeholder="Lien d\'inspiration, contraintes du lieu, horaires…" oninput="etat.notes=this.value">'+esc(etat.notes)+'</textarea>';
-  c.innerHTML=h;
+  if(el.value!==v)el.value=v;
+  etat.texte=v;
+  var st=document.getElementById('st-texte');if(st)st.textContent=v.replace(/\n/g,'').length+'/'+P.jumbo.caracteresMax;
+  majLegere();
 }
-
-/* ── Récapitulatif ────────────────────────────────────── */
-function changerQty(d){etat.qty=Math.max(1,Math.min(50,(etat.qty||1)+d));rendreRecap();}
-function rendreRecap(){
-  document.getElementById('bal-apercu').innerHTML=ballonsApercuSVG(etat,'recap');
-  var calc=ballonsCalcul(etat),manques=ballonsManques(etat);
-  var total=calc.unitaire*(etat.qty||1);
-  document.getElementById('recap-title').textContent=etat.type?ballonsTitre(etat):'Votre création';
-  var corps=document.getElementById('recap-corps');
-  if(!etat.type){corps.innerHTML='<p class="bal-recap-vide">Sélectionnez un type de création pour commencer. Le prix se calcule au fur et à mesure.</p>';}
-  else corps.innerHTML='<ul class="bal-lignes">'+calc.lignes.map(function(l){return '<li><span>'+esc(l.label)+'</span><span>'+euro(l.montant)+'</span></li>';}).join('')+'</ul>';
-  document.getElementById('recap-qty').style.display=etat.type?'flex':'none';
-  document.getElementById('qty-val').textContent=etat.qty;
-  document.getElementById('recap-total').textContent=euro(total);
-  document.getElementById('barre-total').textContent=euro(total);
-  document.getElementById('recap-manques').innerHTML=etat.type?manques.map(function(m){return '<li>'+esc(m)+'</li>';}).join(''):'';
-  var ok=!manques.length;
-  ['btn-ajouter','barre-btn'].forEach(function(id){document.getElementById(id).disabled=!ok;});
-  document.getElementById('btn-ajouter').textContent=uidEnModif?'Enregistrer les modifications':'Ajouter à ma sélection';
-  document.getElementById('barre-btn').textContent=uidEnModif?'Enregistrer':'Ajouter';
-  document.getElementById('btn-annuler').style.display=uidEnModif?'block':'none';
-}
-
-function rendreTout(){
-  rendreTypes();
-  ['bloc-dim','bloc-couleurs','bloc-options','bloc-details'].forEach(function(id){document.getElementById(id).classList.toggle('inactif',!etat.type);});
-  rendreDimensions();rendreCouleurs();rendreOptions();rendreDetails();rendreRecap();
+// Mise à jour sans redessiner le panneau (garde le focus)
+function majLegere(){rendreScene();rendreFootConfig();}
+function rendreFootConfig(){
+  var calc=ballonsCalcul(etat),manque=ballonsManque(etat);
+  var foot=document.getElementById('bb-foot');foot.className='bb-foot';
+  foot.innerHTML='<ul class="bb-lignes">'+calc.lignes.map(function(l){return '<li><span>'+esc(l.label)+'</span><span>'+euro(l.montant)+'</span></li>';}).join('')+'</ul>'
+    +'<div class="bb-total"><span>Total</span><span>'+euro(calc.total)+'</span></div>'
+    +'<div class="bb-manque">'+esc(manque)+'</div>'
+    +'<button type="button" class="bb-btn" onclick="ajouterSelection()"'+(manque?' disabled':'')+'>'+(uidEnModif?'Enregistrer les modifications':'Ajouter à ma sélection')+'</button>';
 }
 
 /* ── Ajout automatique à la sélection ─────────────────── */
 function ajouterSelection(){
-  var manques=ballonsManques(etat);
-  if(manques.length){toast(manques[0]);return;}
-  var favs=ballonsLireSelection();
-  var modif=false;
-  if(uidEnModif){
-    for(var i=0;i<favs.length;i++){if(favs[i].uid===uidEnModif){favs[i]=ballonsVersArticle(etat,uidEnModif);modif=true;break;}}
-  }
-  if(!modif)favs.push(ballonsVersArticle(etat));
-  ballonsEcrireSelection(favs);
-  updateBadge();
-  var etaitModif=!!uidEnModif;
-  uidEnModif=null;
-  if(history.replaceState)history.replaceState(null,'',location.pathname);
-  etat=ballonsEtatVide();
-  rendreTout();
-  rendreCreations(true);
-  toast((etaitModif?'Création mise à jour ✓':'Ajouté à votre sélection ✓')+'<a href="favoris.html">Voir</a>',true);
-  document.getElementById('bal-crea').scrollIntoView({behavior:'smooth',block:'start'});
+  if(ballonsManque(etat))return;
+  var favs=ballonsLireSelection(),fait=false,modif=!!uidEnModif;
+  if(uidEnModif){for(var i=0;i<favs.length;i++){if(favs[i].uid===uidEnModif){favs[i]=ballonsVersArticle(etat,uidEnModif);fait=true;break;}}}
+  if(!fait)favs.push(ballonsVersArticle(etat));
+  ballonsEcrireSelection(favs);updateBadge();
+  toast((modif?'Création mise à jour':'Ajouté à votre sélection')+' ✓<a href="favoris.html">Voir</a>',true);
+  retourListe();
+  var c=document.getElementById('bb-crea');if(c)c.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
-function annulerModif(){
-  uidEnModif=null;
-  if(history.replaceState)history.replaceState(null,'',location.pathname);
-  etat=ballonsEtatVide();rendreTout();
-}
-
-/* ── Liste des créations déjà ajoutées ────────────────── */
-function rendreCreations(){
-  var favs=ballonsLireSelection().filter(function(f){return f.type==='ballon'&&f.ballon;});
-  var bloc=document.getElementById('bal-crea');
-  bloc.classList.toggle('visible',favs.length>0);
-  document.getElementById('bal-crea-title').textContent=favs.length>1?'Vos '+favs.length+' créations ballons':'Votre création ballons';
-  document.getElementById('bal-crea-list').innerHTML=favs.map(function(f){
-    return '<div class="bal-crea-item">'+ballonsApercuSVG(f.ballon,'cr-'+f.uid)
-      +'<div class="bal-crea-info"><div class="bal-crea-name">'+esc(f.name)+'</div>'
-      +'<div class="bal-crea-prix">'+(f.qty>1?f.qty+' × ':'')+euro(f.prix)+'</div>'
-      +'<div class="bal-crea-actions"><button type="button" onclick="modifierCreation(\''+f.uid+'\')">Modifier</button><button type="button" onclick="dupliquerCreation(\''+f.uid+'\')">Dupliquer</button><button type="button" onclick="retirerCreation(\''+f.uid+'\')">Retirer</button></div></div></div>';
-  }).join('');
-}
-function trouver(uid){var favs=ballonsLireSelection();for(var i=0;i<favs.length;i++)if(favs[i].uid===uid)return favs[i];return null;}
+function trouver(uid){var f=ballonsLireSelection();for(var i=0;i<f.length;i++)if(f[i].uid===uid)return f[i];return null;}
 function modifierCreation(uid){
-  var f=trouver(uid);if(!f||!f.ballon)return;
-  etat=Object.assign(ballonsEtatVide(),JSON.parse(JSON.stringify(f.ballon)),{qty:f.qty||1});
-  uidEnModif=uid;
-  rendreTout();
-  document.getElementById('bal-form').scrollIntoView({behavior:'smooth',block:'start'});
-}
-function dupliquerCreation(uid){
-  var f=trouver(uid);if(!f||!f.ballon)return;
-  etat=Object.assign(ballonsEtatVide(),JSON.parse(JSON.stringify(f.ballon)),{qty:f.qty||1});
-  uidEnModif=null;
-  rendreTout();
-  toast('Copie chargée : ajustez-la puis ajoutez-la à votre sélection.');
-  document.getElementById('bal-form').scrollIntoView({behavior:'smooth',block:'start'});
+  var f=trouver(uid);if(!f||!f.ballon||!f.ballon.produit)return;
+  etat=Object.assign(ballonsEtat(f.ballon.produit),JSON.parse(JSON.stringify(f.ballon)));
+  uidEnModif=uid;choisi=etat.produit;vue='config';ui={ouvert:null,couleur:null,texte:''};
+  rendreConfig(true);rendreScene();
 }
 function retirerCreation(uid){
-  var favs=ballonsLireSelection().filter(function(f){return f.uid!==uid;});
-  ballonsEcrireSelection(favs);updateBadge();
-  if(uidEnModif===uid)annulerModif();
-  rendreCreations();
+  ballonsEcrireSelection(ballonsLireSelection().filter(function(f){return f.uid!==uid;}));
+  updateBadge();rendreListe();
 }
 
-/* ── Toast ────────────────────────────────────────────── */
 var toastTimer=null;
 function toast(msg,html){
-  var t=document.getElementById('bal-toast');
+  var t=document.getElementById('bb-toast');
   if(html)t.innerHTML=msg;else t.textContent=msg;
   t.classList.add('visible');clearTimeout(toastTimer);
   toastTimer=setTimeout(function(){t.classList.remove('visible');},4000);
 }
 
-/* ── Démarrage (avec ?modifier=uid depuis la sélection) ── */
+/* ── Démarrage ────────────────────────────────────────── */
 (function(){
   var m=/[?&]modifier=([^&]+)/.exec(location.search);
-  rendreTout();rendreCreations();
-  if(m){var uid=decodeURIComponent(m[1]);if(trouver(uid))modifierCreation(uid);}
-  // La sélection peut changer dans un autre onglet
-  window.addEventListener('storage',function(e){if(e.key==='reunis_favoris'){updateBadge();rendreCreations();}});
+  var h=(location.hash||'').slice(1);
+  if(ORDRE.indexOf(h)>=0)choisi=h;
+  rendreListe();rendreScene();
+  if(m)modifierCreation(decodeURIComponent(m[1]));
+  window.addEventListener('storage',function(e){if(e.key==='reunis_favoris'){updateBadge();if(vue==='liste')rendreListe();}});
+  var larg=window.innerWidth;
+  window.addEventListener('resize',function(){if((larg<=420)!==(window.innerWidth<=420)&&vue==='config')rendreConfig();larg=window.innerWidth;});
 })();
 </script>
 <script src="recherche-texte.js"></script>
