@@ -41,6 +41,12 @@ module.exports = async function handler(req, res) {
       attachments.push({ filename: 'ma-maquette.jpg', content: Buffer.from(base64Data, 'base64') });
     }
 
+    function echapper(t) {
+      return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){
+        return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
+      });
+    }
+
     // ── Lignes articles ──
     var lignesArticles = articles.map(function(a){
       var ligne = '<tr style="border-bottom:1px solid #ede8e8;">'
@@ -48,6 +54,14 @@ module.exports = async function handler(req, res) {
         + '<td style="padding:12px 8px;text-align:center;font-size:13px;color:#333;">' + (a.qty || 1) + '</td>'
         + '<td style="padding:12px 8px;text-align:right;font-size:13px;color:#333;">' + (a.prix ? parseFloat(a.prix).toFixed(2) + '€' : 'Sur devis') + '</td>'
         + '</tr>';
+
+      // Créations de la boutique ballons : détail de la configuration
+      if(a.type === 'ballon' && Array.isArray(a.details) && a.details.length) {
+        ligne += '<tr style="background:#f5f0f0;">'
+          + '<td colspan="3" style="padding:6px 8px 12px 24px;font-size:12px;line-height:1.6;color:#888;">'
+          + '🎈 ' + a.details.map(echapper).join('<br>')
+          + '</td></tr>';
+      }
 
       if(a.personnalisable === 'Oui') {
         if(a.perso && (a.perso.texte || a.perso.couleur || a.perso.fileUrl)) {

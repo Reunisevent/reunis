@@ -14,7 +14,7 @@ const NAV = {
       href: 'decorer.html',
       cats: [
         { label: 'Le mobilier', href: 'cat-mobilier.html', subs: ['Canapés & fauteuils','Consoles & dessertes','Chaises & bancs','Tables & mange-debout','Pupitre'] },
-        { label: 'Les décors', href: 'cat-decors.html', subs: ['Arches & backdrops','Supports','Ballons'] },
+        { label: 'Les décors', href: 'cat-decors.html', subs: ['Arches & backdrops','Supports','Ballons','Ballons sur-mesure'] },
         { label: 'La signalétique', href: 'cat-signaletique.html', subs: ['Panneaux d\'accueil','Miroirs','Petits panneaux','Marque place'] },
         { label: 'La table', href: 'cat-table.html', subs: ['Vaisselles','Présentoirs','Candy bar','Fontaines à boisson','Carafes','Service'] },
         { label: 'Le textile', href: 'cat-textile.html', subs: ['Nappes','Chemins de table','Serviettes de table','Tapis','Coussins'] },

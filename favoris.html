@@ -60,6 +60,12 @@
 .fav-perso-color-swatch.selected { border-color:var(--noir); transform:scale(1.15); }
 .fav-perso-color-swatch.selected::after { content:'✓'; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; color:white; text-shadow:0 1px 3px rgba(0,0,0,.5); }
 .fav-perso-file { font-size:11px; color:var(--rose); margin-top:4px; }
+.fav-card-ballon .fav-img { background:var(--bg); }
+.fav-card-ballon .fav-img svg { width:100%; height:auto; display:block; }
+.fav-ballon-details { list-style:none; background:var(--bg); border-radius:6px; padding:10px 12px; font-size:11px; line-height:1.6; color:var(--noir); }
+.fav-ballon-details li + li { margin-top:3px; }
+.fav-ballon-edit { align-self:flex-start; background:none; border:1px solid rgba(0,0,0,.15); border-radius:6px; padding:6px 12px; font-family:'Arimo',sans-serif; font-size:10px; letter-spacing:1px; text-transform:uppercase; color:var(--muted); cursor:pointer; }
+.fav-ballon-edit:hover { border-color:var(--rose); color:var(--rose); }
 .favoris-total { background:var(--white); border-radius:8px; padding:16px 20px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; }
 .favoris-total-left { display:flex; flex-direction:column; gap:4px; }
 .favoris-total-label { font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); font-weight:600; }
@@ -116,7 +122,7 @@
     </div>
     <div class="sb-cats">
       <div class="sb-cat-wrap"><a class="sb-cat" href="cat-mobilier.html">Le mobilier</a><div class="sb-subcats"><a class="sb-subcat" href="cat-mobilier.html#canapes">Canapés &amp; fauteuils</a><a class="sb-subcat" href="cat-mobilier.html#consoles">Consoles &amp; dessertes</a><a class="sb-subcat" href="cat-mobilier.html#chaises">Chaises &amp; bancs</a><a class="sb-subcat" href="cat-mobilier.html#tables">Tables &amp; mange-debout</a><a class="sb-subcat" href="cat-mobilier.html#pupitre">Pupitre</a></div></div>
-      <div class="sb-cat-wrap"><a class="sb-cat" href="cat-decors.html">Les décors</a><div class="sb-subcats"><a class="sb-subcat" href="cat-decors.html#arches">Arches &amp; backdrops</a><a class="sb-subcat" href="cat-decors.html#supports">Supports</a><a class="sb-subcat" href="cat-decors.html#ballons">Ballons</a></div></div>
+      <div class="sb-cat-wrap"><a class="sb-cat" href="cat-decors.html">Les décors</a><div class="sb-subcats"><a class="sb-subcat" href="cat-decors.html#arches">Arches &amp; backdrops</a><a class="sb-subcat" href="cat-decors.html#supports">Supports</a><a class="sb-subcat" href="cat-decors.html#ballons">Ballons</a><a class="sb-subcat" href="ballons.html">Ballons sur-mesure</a></div></div>
       <div class="sb-cat-wrap"><a class="sb-cat" href="cat-signaletique.html">La signalétique</a><div class="sb-subcats"><a class="sb-subcat" href="cat-signaletique.html#panneaux">Panneaux d'accueil</a><a class="sb-subcat" href="cat-signaletique.html#miroirs">Miroirs</a><a class="sb-subcat" href="cat-signaletique.html#petits">Petits panneaux</a><a class="sb-subcat" href="cat-signaletique.html#marque-place">Marque place</a></div></div>
       <div class="sb-cat-wrap"><a class="sb-cat" href="cat-table.html">La table</a><div class="sb-subcats"><a class="sb-subcat" href="cat-table.html#vaisselles">Vaisselles</a><a class="sb-subcat" href="cat-table.html#presentoirs">Présentoirs</a><a class="sb-subcat" href="cat-table.html#candy-bar">Candy bar</a><a class="sb-subcat" href="cat-table.html#fontaines">Fontaines à boisson</a><a class="sb-subcat" href="cat-table.html#carafes">Carafes</a><a class="sb-subcat" href="cat-table.html#service">Service</a></div></div>
       <div class="sb-cat-wrap"><a class="sb-cat" href="cat-textile.html">Le textile</a><div class="sb-subcats"><a class="sb-subcat" href="cat-textile.html#nappes">Nappes</a><a class="sb-subcat" href="cat-textile.html#chemins">Chemins de table</a><a class="sb-subcat" href="cat-textile.html#serviettes">Serviettes de table</a><a class="sb-subcat" href="cat-textile.html#tapis">Tapis</a><a class="sb-subcat" href="cat-textile.html#coussins">Coussins</a></div></div>
@@ -207,7 +213,7 @@
     <div id="favoris-container">
       <div class="favoris-empty" id="favoris-empty">
         <div class="favoris-empty-icon">&#x2661;</div>
-        <p>Vous n'avez pas encore ajouté d'articles.<br>Parcourez le catalogue et ajoutez vos coups de cœur !</p>
+        <p>Vous n'avez pas encore ajouté d'articles.<br>Parcourez le catalogue et ajoutez vos coups de cœur,<br>ou composez vos ballons sur-mesure dans <a href="ballons.html" style="color:var(--rose);font-weight:700;">la boutique ballons</a>.</p>
         <a href="decorer.html" style="background:var(--noir);color:white;border-radius:8px;padding:14px 28px;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;display:inline-block;margin-top:8px;">Voir le catalogue &#x2192;</a>
       </div>
       <div id="favoris-content"></div>
@@ -221,12 +227,14 @@
       <div class="favoris-actions" id="favoris-actions" style="display:none">
         <button class="btn-send-favoris" onclick="openModal()">Envoyer ma sélection &#x2192;</button>
         <a class="btn-clear-favoris" href="decorer.html">Continuer ma sélection</a>
+        <a class="btn-clear-favoris" href="ballons.html">+ Créer des ballons</a>
         <button class="btn-clear-favoris" onclick="clearFavoris()">Vider la liste</button>
       </div>
     </div>
   </div>
 </main>
 <script src="qty-input.js"></script>
+<script src="ballons.js"></script>
 <script>
 var PERSO_COLORS=[['Blanc','#FFFFFF'],['Crème','#F5E6CA'],['Jaune poussin','#F9E04B'],['Doré','radial-gradient(circle closest-side at 35% 30%,#FFF6D9,#C9A96E 60%,#8A6D3B 100%)'],['Terracotta','#E07B54'],['Marron','#8B5E3C'],['Rose poudré','#F4C2C2'],['Rose Fuchsia','#D65B80'],['Violet','#6B4C82'],['Lavande','#C1C3E6'],['Bleu ciel','#C6E4F0'],['Bleu marine','#1C3A5E'],['Vert sapin','#4A7C59'],['Vert sauge','#B8D8B0'],['Argenté','radial-gradient(circle closest-side at 35% 30%,#F5F5F5,#C0C0C0 60%,#8A8A8A 100%)'],['Noir','#1a1a1a']];
 function toggleSidebar(){var sb=document.getElementById('sidebar');var ov=document.getElementById('sb-overlay');var isOpen=sb.classList.contains('open');sb.classList.toggle('open');ov.classList.toggle('on');document.body.classList.toggle('sb-open',!isOpen);}
@@ -263,13 +271,15 @@ function loadFavoris(){
     categories[cat].push({article:f,index:i});
   });
   // Une seule grille, articles normaux triés par catégorie
-  var tousPersos=[];
+  var tousPersos=[],tousBallons=[];
   var grid=document.createElement('div');grid.className='favoris-grid';
   var hasNormaux=false;
   ordreCategories.forEach(function(cat){
     var items=categories[cat];
     items.forEach(function(item){
-      if(item.article.personnalisable==='Oui'){
+      if(item.article.type==='ballon'){
+        tousBallons.push(item);
+      } else if(item.article.personnalisable==='Oui'){
         tousPersos.push(item);
       } else {
         grid.appendChild(makeCardNormal(item.article,item.index));
@@ -280,6 +290,8 @@ function loadFavoris(){
   if(hasNormaux) content.appendChild(grid);
   // Articles personnalisables en dessous, un par ligne
   tousPersos.forEach(function(item){content.appendChild(makeCardPerso(item.article,item.index));});
+  // Créations de la boutique ballons, une par ligne
+  tousBallons.forEach(function(item){content.appendChild(makeCardBallon(item.article,item.index));});
   updateTotal();
   rafraichirPhotos(favs);
 }
@@ -370,6 +382,29 @@ function makeCardPerso(f,i){
     +'</div><span class="fav-qty-msg" aria-live="polite"></span></div>'
     +(f.prix?'<div class="fav-prix">'+(parseFloat(f.prix)||0).toFixed(2)+'&#x20AC;/pcs</div>':'')
     +persoHtml+'</div>';
+  bindFavQty(card,i);
+  return card;
+}
+function makeCardBallon(f,i){
+  var card=document.createElement('div');
+  card.className='fav-card-perso fav-card-ballon';
+  var lien='ballons.html?modifier='+encodeURIComponent(f.uid||'');
+  card.onclick=function(e){if(e.target.closest('.fav-remove,.fav-qty-control'))return;window.location.href=lien;};
+  var apercu=f.ballon?ballonsApercuSVG(f.ballon,'fav-'+i):'<div style="font-size:2rem;color:#ccc;">&#x1F388;</div>';
+  card.innerHTML='<div class="fav-img">'+apercu+'</div>'
+    +'<button class="fav-remove" onclick="event.stopPropagation();removeFav('+i+')">&#x2715;</button>'
+    +'<div class="fav-card-perso-right">'
+    +'<div class="fav-name">'+ballonsEsc(f.nom||f.name||'')+'</div>'
+    +'<div class="fav-qty-row"><span class="fav-qty-label">Qté</span>'
+    +'<div class="fav-qty-control">'
+    +'<button type="button" class="fav-qty-btn fav-qty-moins" aria-label="Diminuer la quantité">&#x2212;</button>'
+    +'<input type="number" class="fav-qty-num" id="qty-'+i+'" value="'+(f.qty||1)+'" min="1" step="1" inputmode="numeric" pattern="[0-9]*" aria-label="Quantité">'
+    +'<button type="button" class="fav-qty-btn fav-qty-plus" aria-label="Augmenter la quantité">+</button>'
+    +'</div><span class="fav-qty-msg" aria-live="polite"></span></div>'
+    +'<div class="fav-prix">'+(parseFloat(f.prix)||0).toFixed(2)+'&#x20AC;/pcs</div>'
+    +((f.details&&f.details.length)?'<ul class="fav-ballon-details">'+f.details.map(function(d){return '<li>'+ballonsEsc(d)+'</li>';}).join('')+'</ul>':'')
+    +'<button type="button" class="fav-ballon-edit">Modifier la création</button>'
+    +'</div>';
   bindFavQty(card,i);
   return card;
 }
