@@ -457,11 +457,11 @@ function renderEditor(){
  <div class="head"><div><button class="light" id="back" style="margin-bottom:14px">← Les quiz</button><h1>${esc(Q.title||'Nouveau quiz')}</h1><p class="mut sm" style="margin:6px 0 0">Enregistré automatiquement sur cet appareil. Coche la bonne réponse ; C et D sont facultatives. Les écrans de thème (en noir) s'affichent en plein écran entre les questions.</p></div>
  <button id="launch" ${nQ(it)?'':'disabled'}>Jouer · ${countTxt(it)}</button></div>
  <label class="f" for="qt">Titre du quiz</label><input class="inp" id="qt" value="${esc(Q.title)}" style="margin-bottom:20px">
- ${Q.qs.map((q,qi)=>q.s?`<div class="qcard sec"><div class="qhead"><b>Écran de thème</b><div class="tools"><button class="light" data-up="${qi}" aria-label="Monter" ${qi?'':'disabled'}>↑</button><button class="light" data-del="${qi}">Supprimer</button></div></div>
+ ${Q.qs.map((q,qi)=>q.s?`<div class="qcard sec"><div class="qhead"><b>Écran de thème</b><div class="tools"><button class="light" data-up="${qi}" aria-label="Monter" ${qi?'':'disabled'}>↑</button><button class="light" data-dn="${qi}" aria-label="Descendre" ${qi<Q.qs.length-1?'':'disabled'}>↓</button><button class="light" data-del="${qi}">Supprimer</button></div></div>
   <input class="inp" data-q="${qi}" data-f="q" value="${esc(q.q)}" placeholder="Titre (ex. Cinéma, ou le titre d'intro)" style="font-size:20px;margin-bottom:8px"><textarea class="inp" rows="2" data-q="${qi}" data-f="sub" placeholder="Texte d'introduction (facultatif)">${esc(q.sub||'')}</textarea></div>`
  :`<div class="qcard"><div class="qhead"><b>Question ${Q.qs.slice(0,qi+1).filter(x=>!x.s).length}</b><div class="tools">
   <select class="inp" data-q="${qi}" data-t="1" style="width:auto;padding:6px 8px" aria-label="Durée">${[5,10,15,20,25,30,45,60].map(s=>`<option value="${s}" ${+q.t===s?'selected':''}>${s} s</option>`).join('')}</select>
-  <button class="light" data-up="${qi}" aria-label="Monter" ${qi?'':'disabled'}>↑</button><button class="light" data-del="${qi}">Supprimer</button></div></div>
+  <button class="light" data-up="${qi}" aria-label="Monter" ${qi?'':'disabled'}>↑</button><button class="light" data-dn="${qi}" aria-label="Descendre" ${qi<Q.qs.length-1?'':'disabled'}>↓</button><button class="light" data-del="${qi}">Supprimer</button></div></div>
   <textarea class="inp" rows="2" data-q="${qi}" data-f="q" placeholder="Écris ta question…">${esc(q.q)}</textarea>
   <div class="opts">${[0,1,2,3].map(i=>`<div class="opt"><span class="let">${L[i]}</span><input class="inp" data-q="${qi}" data-o="${i}" value="${esc((q.o||[])[i]||'')}" placeholder="Réponse ${L[i]}${i>1?' (facultative)':''}" aria-label="Réponse ${L[i]}"><input type="radio" name="c${qi}" data-q="${qi}" data-c="${i}" ${+q.c===i?'checked':''} aria-label="Bonne réponse ${L[i]}"></div>`).join('')}</div></div>`).join('')}
  <div class="adds"><button class="add" id="add">+ Question</button><button class="add" id="addS">+ Écran de thème</button></div>
@@ -478,6 +478,7 @@ function renderEditor(){
  w.addEventListener('input',onEdit);w.addEventListener('change',onEdit);
  app.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{Q.qs.splice(+b.dataset.del,1);saveMine();renderEditor()});
  app.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{const i=+b.dataset.up;[Q.qs[i-1],Q.qs[i]]=[Q.qs[i],Q.qs[i-1]];saveMine();renderEditor()});
+ app.querySelectorAll('[data-dn]').forEach(b=>b.onclick=()=>{const i=+b.dataset.dn;[Q.qs[i+1],Q.qs[i]]=[Q.qs[i],Q.qs[i+1]];saveMine();renderEditor()});
  const addFocus=()=>{const t=app.querySelectorAll('[data-f="q"]');if(t.length)t[t.length-1].focus()};
  $('#add').onclick=()=>{Q.qs.push({q:'',o:['','','',''],c:0,t:20});saveMine();renderEditor();addFocus()};
  $('#addS').onclick=()=>{Q.qs.push({s:1,q:'',sub:''});saveMine();renderEditor();addFocus()};
