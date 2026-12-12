@@ -35,6 +35,7 @@ module.exports = async function handler(req, res) {
   try {
     const pages = await queryAll(notion, { database_id: QUIZ_DB });
     const groups = new Map();
+    const fins = new Map();
     for (const page of pages) {
       const p = page.properties || {};
       const q = text(prop(p, 'Question', 'Name', 'Nom')).trim();
@@ -42,6 +43,8 @@ module.exports = async function handler(req, res) {
       const quizName = text(prop(p, 'Quiz')).trim() || 'Quiz';
       const ordRaw = parseFloat(text(prop(p, 'Ordre', 'N°', 'Numéro')));
       const order0 = Number.isFinite(ordRaw) ? ordRaw : 999;
+      // Ligne « Final » : phrase affichée avant d'annoncer le gagnant
+      if (/^(fin|gagn)/i.test(norm(text(prop(p, 'Type'))))) { fins.set(quizName, q); continue; }
       // Ligne « Thème » : écran de titre affiché entre les questions
       if (/^(th|sec|intro)/i.test(norm(text(prop(p, 'Type'))))) {
         if (!groups.has(quizName)) groups.set(quizName, []);
@@ -57,6 +60,7 @@ module.exports = async function handler(req, res) {
     }
     const quizzes = [...groups.entries()].map(([title, qs]) => ({
       title,
+      fin: fins.get(title) || '',
       qs: qs
         .sort((a, b) => a.order - b.order || a.created.localeCompare(b.created))
         .map(({ s, q, sub, o, c, t }) => (s ? { s: 1, q, sub } : { q, o, c, t }))
