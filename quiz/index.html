@@ -20,11 +20,11 @@ body{margin:0;background:var(--bg);color:var(--noir);font:17px/1.5 Arimo,system-
 h1,h2,.disp{font-family:'Abril Fatface',Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;border-radius:100px;min-height:48px;padding:12px 24px;font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;background:var(--noir);color:var(--white);transition:background .2s}
-button:hover:not(:disabled){background:var(--rose)}
+@media(hover:hover){button:hover:not(:disabled){background:var(--rose)}}
 button:disabled{opacity:.4;cursor:default}
 button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
 .light{background:var(--white);color:var(--noir);border:1px solid var(--line)}
-.light:hover:not(:disabled){background:var(--noir);color:var(--white)}
+@media(hover:hover){.light:hover:not(:disabled){background:var(--noir);color:var(--white)}}
 .mut{color:var(--mut)}.sm{font-size:14px}
 .logo{font-family:'Abril Fatface',serif;font-size:26px;letter-spacing:-.5px}
 .let{flex:none;display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:var(--bg);border:1px solid var(--noir);font-family:'Abril Fatface',serif;line-height:1}
@@ -78,7 +78,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .qz .row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
 .qz .row2 button{min-height:42px;padding:8px 16px;font-size:11px}
 .qz.new{background:var(--rose);border-color:var(--rose);color:#fff;cursor:pointer;justify-content:center;text-align:left;font:inherit;text-transform:none;letter-spacing:0;min-height:150px;border-radius:14px}
-.qz.new:hover{background:var(--noir)}
+@media(hover:hover){.qz.new:hover{background:var(--noir)}}
 .qz.new b{font-size:28px}
 .qz.mine{background:#f3eff8}
 .note{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:18px;font-size:15px}
@@ -101,34 +101,37 @@ summary{cursor:pointer;font-weight:700}
 .hint{font-size:14px;color:var(--mut)}
 .adds{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .add{width:100%;background:transparent;color:var(--noir);border:1.5px dashed var(--mut)}
-.add:hover:not(:disabled){background:var(--white);color:var(--noir)}
+@media(hover:hover){.add:hover:not(:disabled){background:var(--white);color:var(--noir)}}
 </style>
 
 <style>
 /* plateau (grand écran) */
-.stage{min-height:100vh;display:flex;flex-direction:column;padding:clamp(16px,2.5vw,34px) max(3vw,16px);gap:clamp(14px,2vw,26px)}
+.stage{height:100vh;height:100dvh;min-height:420px;display:flex;flex-direction:column;padding:min(2.5vw,3.5vh) max(3vw,16px);gap:min(2vw,2.6vh);overflow:hidden}
+.stage.scroll{height:auto;min-height:100vh;overflow:visible}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .bar .tag{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
 .bar .tag span:not(.logo){color:var(--mut);font-weight:700}
 .bar .r{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.bar .r button{min-height:40px;padding:6px 16px;font-size:11px}
+.bar .r button{min-height:min(40px,6vh);padding:4px 14px;font-size:11px}
+.stage .bar .logo{font-size:min(26px,4.5vh)}
 .timer{height:8px;border-radius:99px;background:rgba(0,0,0,.08);overflow:hidden}
 .timer i{display:block;height:100%;background:var(--rose);width:100%;transition:background .3s}
 .timer.urgent i{background:var(--corail)}
-.qbox{background:var(--white);border-radius:22px;padding:clamp(22px,3.4vw,48px);text-align:center;font:700 clamp(26px,3.7vw,50px)/1.22 Arimo,system-ui,sans-serif;letter-spacing:-.01em;text-wrap:balance;box-shadow:0 18px 40px -24px rgba(214,91,128,.5);animation:zoom .55s cubic-bezier(.2,.9,.3,1.2) both}
+.qbox{background:var(--white);border-radius:22px;padding:min(3.4vw,4vh) min(3.4vw,5vh);text-align:center;font:700 clamp(18px,min(3.7vw,6.2vh),50px)/1.2 Arimo,system-ui,sans-serif;flex:none;letter-spacing:-.01em;text-wrap:balance;box-shadow:0 18px 40px -24px rgba(214,91,128,.5);animation:zoom .55s cubic-bezier(.2,.9,.3,1.2) both}
 .pre{flex:1;display:grid;place-items:center;text-align:center;gap:20px}
 .pre .lbl{font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--rose);animation:rise .4s both}
-.pre .qbox{font-size:clamp(30px,4.5vw,62px);max-width:1150px}
+.pre .qbox{font-size:clamp(22px,min(4.5vw,7.5vh),62px);max-width:1150px}
 .pre .read{width:min(420px,70vw);height:4px;border-radius:9px;background:rgba(0,0,0,.08);overflow:hidden;margin:0 auto}
 .pre .read i{display:block;height:100%;background:var(--noir);width:0;animation:fillx linear forwards}
 @keyframes fillx{to{width:100%}}
 .meta{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
-.meta .num{font-family:'Abril Fatface',serif;font-size:clamp(34px,4.5vw,64px);line-height:1;display:inline-block}
+.meta{flex:none}.meta .num{font-family:'Abril Fatface',serif;font-size:clamp(26px,min(4.5vw,8vh),64px);line-height:1;display:inline-block}
 #sec.urgent{color:var(--corail);animation:beat 1s infinite}
 @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}}
 .meta .btns{display:flex;gap:10px;flex-wrap:wrap}
-.alist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);flex:1;align-content:start}
-.acard{position:relative;display:flex;align-items:center;gap:18px;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,1.8vw,24px);font-weight:700;font-size:clamp(20px,2.4vw,32px);overflow:hidden;transition:opacity .5s,transform .5s}
+.meta .big,.meta button{min-height:min(48px,7vh);padding:min(16px,2vh) 26px}
+.alist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:min(1.6vw,2.2vh);flex:1;min-height:0;align-content:stretch}
+.acard{position:relative;display:flex;align-items:center;gap:18px;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:min(1.8vw,2.2vh) min(1.8vw,3vh);font-weight:700;font-size:clamp(15px,min(2.4vw,4.4vh),32px);line-height:1.2;overflow:hidden;min-height:0;transition:opacity .5s,transform .5s}
 .acard .let{font-size:1em;font-weight:400}
 .acard .fill{position:absolute;inset:0 auto 0 0;background:rgba(193,195,230,.45);z-index:0;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
 .acard>*:not(.fill){position:relative;z-index:1}
@@ -186,7 +189,9 @@ summary{cursor:pointer;font-weight:700}
 .pans{display:grid;gap:10px;flex:1;align-content:start}
 .pbtn{display:flex;align-items:center;gap:14px;text-align:left;min-height:66px;font-size:18px;padding:12px 16px;border-radius:16px;background:var(--white);color:var(--noir);border:1px solid var(--line);text-transform:none;letter-spacing:0;animation:rise .4s both}
 .pbtn .let{font-size:19px}
-.pbtn:hover:not(:disabled),.pbtn:active{background:var(--rose);color:#fff}
+.pbtn{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.pbtn:active{background:#f6dbe4}
+@media(hover:hover){.pbtn:hover{background:#f6dbe4}}
 .jform{width:100%;max-width:360px;display:grid;gap:16px;text-align:left}
 .jform .inp{font-size:22px;padding:14px;text-align:center}
 .jform #cd{font-family:'Abril Fatface',serif;letter-spacing:.2em;text-transform:uppercase;font-size:32px}
@@ -396,7 +401,7 @@ function renderHost(){clearInterval(G.tm);
   h=`<div class="board"><h1>Le podium</h1><div class="podium">${ord.map((j,x)=>rk[j]?`<div class="pod"><div class="who" style="animation-delay:${dl[x]+.7}s"><div class="nm">${esc(P[rk[j][0]].n)}</div><div>${rk[j][1]} pts</div></div><div class="blk" style="height:clamp(110px,${hh[x]},360px);${st[x]};animation-delay:${dl[x]}s">${j+1}</div></div>`:'<div></div>').join('')}</div>
   ${rk.slice(3,10).map(([t,s],i)=>`<div class="row in" style="animation-delay:${3.6+i*.1}s"><span class="rk">${i+4}</span><span>${esc(P[t].n)}</span><span class="pt" style="margin-left:auto">${s}</span></div>`).join('')}
   <div class="acts in" style="animation-delay:4s"><button class="big" id="act">Rejouer ce quiz</button><button class="light big" id="toPick">Choisir un autre quiz</button></div></div>`}
- app.innerHTML=`<section class="stage">${bar}${h}</section>`;
+ app.innerHTML=`<section class="stage ${['lobby','board','end'].includes(G.ph)&&!G.paused?'scroll':''}">${bar}${h}</section>`;
  netBadge();lobbyRefresh();
  const qr=$('#qr');if(qr&&hnet==='on'&&typeof qrcode==='function'){try{const g=qrcode(0,'M');g.addData(joinUrl());g.make();qr.innerHTML=g.createSvgTag({cellSize:6,margin:1,scalable:true})}catch(e){}}
  $('#fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
@@ -489,7 +494,7 @@ function renderEditor(){
 }
 
 /* ================= JOUEUR·SE (téléphone) ================= */
-let seenRem=null,ppeer=null,pconn=null,S=null,joined=false,pnet='off',jerr='',myAns={},seen='',deadline=0,ptm=null,retry=null,buzzed='';
+let pending=null,netSince=0,netTm=null,seenRem=null,ppeer=null,pconn=null,S=null,joined=false,pnet='off',jerr='',myAns={},seen='',deadline=0,ptm=null,retry=null,buzzed='';
 let me=store.get('reunis.name')||'';
 let pcode=(new URLSearchParams(location.search).get('c')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4);
 let tok=ss.get('reunis.tok');if(!tok){tok=Math.random().toString(36).slice(2)+Date.now().toString(36);ss.set('reunis.tok',tok)}
@@ -500,24 +505,25 @@ function pJoin(){
  pnet='wait';jerr='';renderPlayer();
  if(!ppeer||ppeer.destroyed){
   ppeer=new Peer({debug:0});
-  ppeer.on('open',pConnect);
+  ppeer.on('open',()=>{if(!pconn||!pconn.open)pConnect()});
   ppeer.on('error',e=>{const t=e&&e.type;
    if(t==='peer-unavailable'){if(!joined){jerr='Aucune partie avec ce code. Vérifie les 4 caractères sur l\'écran.';pnet='off';renderPlayer()}else scheduleRetry()}
-   else if(t==='network'||t==='server-error'||t==='socket-error'||t==='socket-closed'){pnet='wait';renderPlayer();scheduleRetry()}});
+   else if(t==='network'||t==='server-error'||t==='socket-error'||t==='socket-closed'){if(!pconn||!pconn.open){setNet('wait');scheduleRetry()}}});
   ppeer.on('disconnected',()=>{setTimeout(()=>{try{if(ppeer&&!ppeer.destroyed)ppeer.reconnect()}catch(e){}},1500)});
  }else if(ppeer.open)pConnect();
 }
-function scheduleRetry(){clearTimeout(retry);retry=setTimeout(()=>{if(ppeer&&ppeer.open)pConnect();else pJoin()},2500)}
+function setNet(v){if(v===pnet)return;pnet=v;netSince=Date.now();clearTimeout(netTm);if(v!=='on')netTm=setTimeout(renderPlayer,3100);renderPlayer()}
+function scheduleRetry(){clearTimeout(retry);retry=setTimeout(()=>{if(pconn&&pconn.open)return;if(ppeer&&ppeer.open)pConnect();else if(ppeer&&!ppeer.destroyed&&ppeer.disconnected){try{ppeer.reconnect()}catch(e){pJoin()}scheduleRetry()}else pJoin()},1500)}
 function pConnect(){
  try{if(pconn)pconn.close()}catch(e){}
  const c=ppeer.connect(PREFIX+pcode.toLowerCase(),{reliable:true});pconn=c;
- c.on('open',()=>{joined=true;pnet='on';c.send({t:'join',tok,n:me});renderPlayer()});
- c.on('data',d=>{if(d&&d.t==='st'){S=d;renderPlayer()}});
- c.on('close',()=>{if(pconn!==c)return;pnet='wait';renderPlayer();scheduleRetry()});
+ c.on('open',()=>{joined=true;setNet('on');c.send({t:'join',tok,n:me});if(pending){try{c.send(pending)}catch(e){}}renderPlayer()});
+ c.on('data',d=>{if(d&&d.t==='st'){S=d;if(pending&&(S.id!==pending.id||(S.me&&S.me.did)))pending=null;renderPlayer()}});
+ c.on('close',()=>{if(pconn!==c)return;setNet('wait');scheduleRetry()});
 }
 
 function renderPlayer(){clearInterval(ptm);
- const top=`<div class="top">${joined?'<span class="logo">Réunis</span>':'<button class="light" id="menu" style="min-height:40px;padding:6px 14px;font-size:11px">← Menu</button>'}${joined?`<span class="who">${esc(me)}</span>`:''}</div>${joined&&pnet!=='on'?'<div class="err">Reconnexion…</div>':''}`;
+ const top=`<div class="top">${joined?'<span class="logo">Réunis</span>':'<button class="light" id="menu" style="min-height:40px;padding:6px 14px;font-size:11px">← Menu</button>'}${joined?`<span class="who">${esc(me)}</span>`:''}</div>${joined&&pnet!=='on'&&Date.now()-netSince>3000?'<div class="err">Reconnexion…</div>':''}`;
  let h;
  if(!joined){h=`<div class="center"><form class="jform" id="jf"><h2 style="text-align:center">On joue !</h2>
   <div><label class="f" for="cd">Code affiché sur l'écran</label><input class="inp" id="cd" maxlength="4" value="${esc(pcode)}" autocomplete="off" autocapitalize="characters" required></div>
@@ -547,7 +553,7 @@ function renderPlayer(){clearInterval(ptm);
  const jf=$('#jf');if(jf)jf.onsubmit=e=>{e.preventDefault();const c=$('#cd').value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4),n=$('#nm').value.trim().slice(0,20);
   if(c.length!==4){jerr='Le code fait 4 caractères.';return renderPlayer()}if(!n){jerr='Indique ton prénom.';return renderPlayer()}
   pcode=c;me=n;store.set('reunis.name',n);pJoin()};
- app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(!S||S.ph!=='q')return;const a=+b.dataset.a;myAns[S.id]=a;vib(25);try{pconn&&pconn.open&&pconn.send({t:'ans',id:S.id,a})}catch(e){}renderPlayer()});
+ const shownAt=Date.now();app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(!S||S.ph!=='q'||Date.now()-shownAt<400)return;const a=+b.dataset.a;myAns[S.id]=a;vib(25);pending={t:'ans',id:S.id,a};try{if(pconn&&pconn.open)pconn.send(pending)}catch(e){}renderPlayer()});
 }
 
 /* ================= DÉMARRAGE ================= */
@@ -564,6 +570,9 @@ function route(){const h=location.hash.slice(1);
  else if(h==='jouer'){role='player';renderPlayer()}
  else showHome()}
 window.addEventListener('hashchange',route);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;
+ if(role==='player'&&joined&&(!pconn||!pconn.open)){clearTimeout(retry);if(ppeer&&ppeer.open)pConnect();else scheduleRetry()}
+ if(role==='host'&&hpeer&&!hpeer.destroyed&&hpeer.disconnected){try{hpeer.reconnect()}catch(e){}}});
 bindHome();
 if(pcode&&location.hash!=='#jouer')history.replaceState(null,'',location.pathname+location.search+'#jouer');
 if(location.hash)route();
