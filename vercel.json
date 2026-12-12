@@ -11,7 +11,7 @@
       ]
     },
     {
-      "source": "/quiz-qq1av7/(.*)",
+      "source": "/quiz(.*)",
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
       ]

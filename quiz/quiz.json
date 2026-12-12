@@ -1,0 +1,763 @@
+{
+ "quizzes": [
+  {
+   "title": "Le test Miss France 2027",
+   "qs": [
+    {
+     "s": 1,
+     "q": "Êtes-vous plus fort·e·s qu'une Miss ?",
+     "sub": "Le 19 novembre à Saint-Martin, les 31 candidates à Miss France 2027 ont passé le fameux test de culture générale. Meilleure note : Marie Villez, Miss Picardie, avec 16,5/20, quand la moyenne plafonnait à 12,5. À vous de jouer !"
+    },
+    {
+     "s": 1,
+     "q": "Actualité",
+     "sub": "Ce qui a fait parler en 2026"
+    },
+    {
+     "q": "Quel parti a remporté la majorité à la Chambre des représentants lors des midterms américaines de novembre 2026 ?",
+     "o": [
+      "Républicain",
+      "Libertarien",
+      "Démocrate",
+      "Vert"
+     ],
+     "c": 2,
+     "t": 20
+    },
+    {
+     "q": "Pourquoi Emmanuel Macron ne peut-il pas se représenter en 2027 ?",
+     "o": [
+      "Il a dépassé l'âge limite",
+      "Pas plus de deux mandats consécutifs",
+      "Un ex-président doit attendre 10 ans",
+      "Le Parlement élit désormais le président"
+     ],
+     "c": 1,
+     "t": 20
+    },
+    {
+     "q": "Quel département de Nouvelle-Aquitaine a connu un gigantesque incendie en 2026 ?",
+     "o": [
+      "Dordogne",
+      "Corrèze",
+      "Charente",
+      "Gironde"
+     ],
+     "c": 3,
+     "t": 20
+    },
+    {
+     "q": "Comment s'appelait la mission spatiale de Sophie Adenot en 2026 ?",
+     "o": [
+      "Artemis",
+      "Epsilon",
+      "Odysseus",
+      "Spoutnik"
+     ],
+     "c": 1,
+     "t": 20
+    },
+    {
+     "q": "Le 14 juillet 2026, on a commémoré…",
+     "o": [
+      "Les 5 ans de l'attentat de Strasbourg",
+      "Les 10 ans de l'attentat de Nice",
+      "Les 15 ans d'un attentat à Paris",
+      "Les 20 ans de l'attentat de Toulouse"
+     ],
+     "c": 1,
+     "t": 20
+    },
+    {
+     "q": "Qui est le nouveau directeur de la Star Academy ?",
+     "o": [
+      "Michael Goldman",
+      "Mosimann",
+      "Nikos Aliagas",
+      "Florent Pagny"
+     ],
+     "c": 1,
+     "t": 20
+    },
+    {
+     "q": "Qui a remporté le Ballon d'or féminin 2026 ?",
+     "o": [
+      "Aitana Bonmatí",
+      "Sam Kerr",
+      "Ada Hegerberg",
+      "Alexia Putellas"
+     ],
+     "c": 3,
+     "t": 20
+    },
+    {
+     "q": "Lequel de ces pays n'a PAS co-organisé la Coupe du monde de football 2026 ?",
+     "o": [
+      "États-Unis",
+      "Canada",
+      "Espagne",
+      "Mexique"
+     ],
+     "c": 2,
+     "t": 20
+    },
+    {
+     "q": "Quelle artiste a raflé quatre Victoires de la musique en 2026 ?",
+     "o": [
+      "Helena",
+      "Charlotte Cardin",
+      "Theodora",
+      "Santa"
+     ],
+     "c": 2,
+     "t": 20
+    },
+    {
+     "q": "Qui détient le record de NRJ Music Awards ?",
+     "o": [
+      "Gims",
+      "M. Pokora",
+      "David Guetta",
+      "Kendji Girac"
+     ],
+     "c": 1,
+     "t": 20
+    },
+    {
+     "q": "Quel magazine télé, partenaire de Miss France, a fêté ses 40 ans en 2026 ?",
+     "o": [
+      "Télé 7 Jours",
+      "Télé-Loisirs",
+      "Télé Star",
+      "Paris Match"
+     ],
+     "c": 1,
+     "t": 20
+    },
+    {
+     "q": "Le Z Event, c'est…",
+     "o": [
+      "Un tournoi d'e-sport",
+      "Un marathon caritatif en streaming",
+      "Un festival d'électro",
+      "Une cérémonie d'influenceurs"
+     ],
+     "c": 1,
+     "t": 20
+    },
+    {
+     "q": "Quelle créatrice de contenu, qui recrée la haute couture en seconde main, a défilé pour Chanel en 2026 ?",
+     "o": [
+      "Rachel Ojuromi",
+      "Léna Mahfouf",
+      "Nava Rose",
+      "Angelica Hicks"
+     ],
+     "c": 0,
+     "t": 25
+    },
+    {
+     "q": "Quel âge minimum a été débattu en France pour l'accès des mineurs aux réseaux sociaux ?",
+     "o": [
+      "13 ans",
+      "15 ans",
+      "16 ans",
+      "18 ans"
+     ],
+     "c": 1,
+     "t": 20
+    },
+    {
+     "q": "Quel numéro appeler en cas de cyberharcèlement ?",
+     "o": [
+      "3018",
+      "3637",
+      "112",
+      "3630"
+     ],
+     "c": 0,
+     "t": 15
+    },
+    {
+     "q": "Un « deepfake », c'est…",
+     "o": [
+      "Un logiciel de protection des données",
+      "Un paiement crypté",
+      "Un compte anonyme",
+      "Une image, vidéo ou voix truquée par l'IA"
+     ],
+     "c": 3,
+     "t": 15
+    },
+    {
+     "s": 1,
+     "q": "Cinéma, séries & arts",
+     "sub": "Silence, on tourne !"
+    },
+    {
+     "q": "Qui a créé Star Wars ?",
+     "o": [
+      "James Cameron",
+      "George Lucas",
+      "Christopher Nolan",
+      "Steven Spielberg"
+     ],
+     "c": 1,
+     "t": 15
+    },
+    {
+     "q": "Dans « Le Dîner de cons », quelle est la passion de François Pignon ?",
+     "o": [
+      "Les maquettes en allumettes",
+      "Les nains de jardin",
+      "Les pigeons voyageurs",
+      "Les meubles de poupée"
+     ],
+     "c": 0,
+     "t": 20
+    },
+    {
+     "q": "Qui incarne Mercredi Addams dans la série « Mercredi » ?",
+     "o": [
+      "Zendaya",
+      "Sydney Sweeney",
+      "Jenna Ortega",
+      "Millie Bobby Brown"
+     ],
+     "c": 2,
+     "t": 15
+    },
+    {
+     "q": "Quel acteur de « Stranger Things » chante aussi sous le nom de Djo ?",
+     "o": [
+      "Finn Wolfhard",
+      "Charlie Heaton",
+      "Noah Schnapp",
+      "Joe Keery"
+     ],
+     "c": 3,
+     "t": 20
+    },
+    {
+     "q": "Qui a composé « Les Quatre Saisons » ?",
+     "o": [
+      "Mozart",
+      "Beethoven",
+      "Vivaldi",
+      "Chopin"
+     ],
+     "c": 2,
+     "t": 15
+    },
+    {
+     "q": "De quel pays Frida Kahlo est-elle originaire ?",
+     "o": [
+      "Espagne",
+      "Mexique",
+      "Argentine",
+      "Chili"
+     ],
+     "c": 1,
+     "t": 15
+    },
+    {
+     "q": "Claude Monet est une grande figure de quel mouvement ?",
+     "o": [
+      "Cubisme",
+      "Pop art",
+      "Surréalisme",
+      "Impressionnisme"
+     ],
+     "c": 3,
+     "t": 15
+    },
+    {
+     "q": "Pourquoi Jean Valjean est-il d'abord envoyé au bagne ?",
+     "o": [
+      "Il s'est révolté contre le roi",
+      "Il a volé du pain",
+      "Il est accusé à tort d'un meurtre",
+      "Il a tenté de voler la couronne"
+     ],
+     "c": 1,
+     "t": 20
+    },
+    {
+     "s": 1,
+     "q": "Mode",
+     "sub": "Le thème préféré de la maison"
+    },
+    {
+     "q": "Quelle activité a fait accepter le pantalon pour les femmes à la fin du XIXe siècle ?",
+     "o": [
+      "La danse classique",
+      "Le vélo",
+      "L'escrime",
+      "Le théâtre"
+     ],
+     "c": 1,
+     "t": 20
+    },
+    {
+     "q": "À quoi servait à l'origine la petite poche avant des jeans Levi's ?",
+     "o": [
+      "Ranger une montre à gousset",
+      "Garder une pièce pour le téléphone",
+      "Glisser un ticket de train",
+      "Emporter un mini-parfum"
+     ],
+     "c": 0,
+     "t": 20
+    },
+    {
+     "q": "Qui a lancé le smoking pour femme dans les années 1960 ?",
+     "o": [
+      "Jean Paul Gaultier",
+      "Pierre Cardin",
+      "Stella McCartney",
+      "Yves Saint Laurent"
+     ],
+     "c": 3,
+     "t": 20
+    },
+    {
+     "q": "De quelle maison Matthieu Blazy est-il désormais le directeur artistique ?",
+     "o": [
+      "Chanel",
+      "Dior",
+      "Balmain",
+      "Zara"
+     ],
+     "c": 0,
+     "t": 15
+    },
+    {
+     "s": 1,
+     "q": "Histoire & institutions",
+     "sub": "Révisez vos classiques"
+    },
+    {
+     "q": "Quel roi est associé à la Révolution française ?",
+     "o": [
+      "Louis XIV",
+      "Louis XV",
+      "Louis XVI",
+      "Louis XVIII"
+     ],
+     "c": 2,
+     "t": 15
+    },
+    {
+     "q": "Qui a écrit en 1791 la Déclaration des droits de la femme et de la citoyenne ?",
+     "o": [
+      "Simone Veil",
+      "Louise Michel",
+      "Olympe de Gouges",
+      "Simone de Beauvoir"
+     ],
+     "c": 2,
+     "t": 20
+    },
+    {
+     "q": "Quel monument était tout neuf à l'Exposition universelle de 1889 à Paris ?",
+     "o": [
+      "L'Arc de triomphe",
+      "Le Sacré-Cœur",
+      "La pyramide du Louvre",
+      "La tour Eiffel"
+     ],
+     "c": 3,
+     "t": 15
+    },
+    {
+     "q": "D'où le général de Gaulle a-t-il lancé l'appel du 18 juin 1940 ?",
+     "o": [
+      "Alger",
+      "Londres",
+      "Paris",
+      "Washington"
+     ],
+     "c": 1,
+     "t": 15
+    },
+    {
+     "q": "Selon l'article 1 de la Constitution, la France est une République…",
+     "o": [
+      "Indivisible, laïque, démocratique et sociale",
+      "Libre, laïque, démocratique et sociale",
+      "Indivisible, républicaine, démocratique et fraternelle",
+      "Unie, laïque, solidaire et sociale"
+     ],
+     "c": 0,
+     "t": 25
+    },
+    {
+     "q": "Lequel de ces événements a eu lieu en premier ?",
+     "o": [
+      "Mai 68",
+      "Les premiers pas sur la Lune",
+      "La chute du mur de Berlin",
+      "L'arrivée de l'euro"
+     ],
+     "c": 0,
+     "t": 20
+    },
+    {
+     "q": "Quel conflit mondial s'est terminé en 1918 ?",
+     "o": [
+      "La guerre de Cent Ans",
+      "La guerre froide",
+      "La Première Guerre mondiale",
+      "La Seconde Guerre mondiale"
+     ],
+     "c": 2,
+     "t": 15
+    },
+    {
+     "q": "Quand les médias parlent de « Matignon », qui y travaille ?",
+     "o": [
+      "Le président de la République",
+      "Le Premier ministre",
+      "Le président de l'Assemblée nationale",
+      "Le ministre de la Justice"
+     ],
+     "c": 1,
+     "t": 20
+    },
+    {
+     "q": "Si le président de la République démissionne, qui assure l'intérim ?",
+     "o": [
+      "Le Premier ministre",
+      "Le président de l'Assemblée nationale",
+      "Le président du Sénat",
+      "Le ministre de l'Intérieur"
+     ],
+     "c": 2,
+     "t": 20
+    },
+    {
+     "s": 1,
+     "q": "Géographie & traditions",
+     "sub": "Tour de France… et du monde"
+    },
+    {
+     "q": "Combien d'étoiles sur le drapeau européen ?",
+     "o": [
+      "12",
+      "21",
+      "27",
+      "32"
+     ],
+     "c": 0,
+     "t": 15
+    },
+    {
+     "q": "Avec quel pays la France partage-t-elle sa plus longue frontière terrestre ?",
+     "o": [
+      "Espagne",
+      "Allemagne",
+      "Belgique",
+      "Brésil"
+     ],
+     "c": 3,
+     "t": 20
+    },
+    {
+     "q": "Grâce à l'outre-mer, la France touche combien de ces océans : Atlantique, Indien, Pacifique ?",
+     "o": [
+      "Un",
+      "Deux",
+      "Les trois",
+      "Aucun"
+     ],
+     "c": 2,
+     "t": 20
+    },
+    {
+     "q": "Quelle tradition est inscrite au patrimoine immatériel de l'UNESCO ?",
+     "o": [
+      "Le repas gastronomique des Français",
+      "La galette des rois",
+      "La chasse aux œufs de Pâques",
+      "Le réveillon du Nouvel An"
+     ],
+     "c": 0,
+     "t": 20
+    },
+    {
+     "q": "Quelle danse tahitienne est à l'honneur au Heiva ?",
+     "o": [
+      "Le haka",
+      "Le 'ori tahiti",
+      "Le maloya",
+      "Le séga"
+     ],
+     "c": 1,
+     "t": 15
+    },
+    {
+     "s": 1,
+     "q": "Spécial Miss France",
+     "sub": "Pour les vraies fans"
+    },
+    {
+     "q": "Quelle Miss France a été la première élue en direct à la télévision ?",
+     "o": [
+      "Sophie Thalmann",
+      "Nathalie Marquay",
+      "Linda Hardy",
+      "Mareva Galanter"
+     ],
+     "c": 1,
+     "t": 20
+    },
+    {
+     "q": "En quelle année a été créé le concours Miss Monde ?",
+     "o": [
+      "1945",
+      "1951",
+      "1962",
+      "1970"
+     ],
+     "c": 1,
+     "t": 20
+    },
+    {
+     "q": "Laquelle de ces Miss France n'a PAS été couronnée au Futuroscope ?",
+     "o": [
+      "Rachel Legrain-Trapani",
+      "Patricia Spehar",
+      "Angélique Angarni-Filopon",
+      "Malika Ménard"
+     ],
+     "c": 3,
+     "t": 20
+    },
+    {
+     "s": 1,
+     "q": "Sciences",
+     "sub": "Blouse blanche de rigueur"
+    },
+    {
+     "q": "Quel est le plus grand organe du corps humain ?",
+     "o": [
+      "Le foie",
+      "Les poumons",
+      "La peau",
+      "L'intestin"
+     ],
+     "c": 2,
+     "t": 15
+    },
+    {
+     "q": "Les antibiotiques agissent surtout contre…",
+     "o": [
+      "Les virus",
+      "Les bactéries",
+      "Les allergies",
+      "Uniquement les champignons"
+     ],
+     "c": 1,
+     "t": 15
+    },
+    {
+     "q": "Combien de cœurs a une pieuvre ?",
+     "o": [
+      "1",
+      "2",
+      "3",
+      "8"
+     ],
+     "c": 2,
+     "t": 15
+    },
+    {
+     "q": "Le son peut-il se propager dans le vide ?",
+     "o": [
+      "Oui, et plus vite",
+      "Oui, mais moins vite",
+      "Non",
+      "Seulement les sons aigus"
+     ],
+     "c": 2,
+     "t": 15
+    },
+    {
+     "q": "Pourquoi voit-on l'éclair avant d'entendre le tonnerre ?",
+     "o": [
+      "La lumière va plus vite que le son",
+      "Le tonnerre arrive après l'éclair",
+      "Nos yeux réagissent plus vite",
+      "Les nuages ralentissent le son"
+     ],
+     "c": 0,
+     "t": 20
+    },
+    {
+     "q": "Un article à 120 € baisse de 20 %, puis augmente de 25 %. Son prix final ?",
+     "o": [
+      "115 €",
+      "120 €",
+      "125 €",
+      "130 €"
+     ],
+     "c": 1,
+     "t": 30
+    },
+    {
+     "s": 1,
+     "q": "Français",
+     "sub": "Attention aux pièges !"
+    },
+    {
+     "q": "Comment écrit-on 2 800 en lettres ?",
+     "o": [
+      "Deux mille huit cents",
+      "Deux milles huit cents",
+      "Deux mille huit cent",
+      "Deux milles huit cent"
+     ],
+     "c": 0,
+     "t": 20
+    },
+    {
+     "q": "Quelle phrase est correcte ?",
+     "o": [
+      "Elle est censée arriver à 18 heures.",
+      "Elle est sensée arriver à 18 heures.",
+      "Elle est censé arriver à 18 heures.",
+      "Elle est sensé arriver à 18 heures."
+     ],
+     "c": 0,
+     "t": 25
+    },
+    {
+     "q": "Quelle phrase est correcte ?",
+     "o": [
+      "Il faut pallier ce problème.",
+      "Il faut pallier à ce problème.",
+      "Il faut palier ce problème.",
+      "Il faut palier à ce problème."
+     ],
+     "c": 0,
+     "t": 25
+    },
+    {
+     "q": "Quelle expression signifie « découvrir un secret » ?",
+     "o": [
+      "Découvrir le pot aux roses",
+      "Mettre les pieds dans le plat",
+      "Avoir un cœur d'artichaut",
+      "Prendre la mouche"
+     ],
+     "c": 0,
+     "t": 20
+    },
+    {
+     "q": "Que signifie « coquecigrue » ?",
+     "o": [
+      "Une coiffure d'autrefois",
+      "Une danse folklorique",
+      "Une idée extravagante",
+      "Une race de poule"
+     ],
+     "c": 2,
+     "t": 20
+    },
+    {
+     "q": "Laquelle de ces expressions n'est PAS un pléonasme ?",
+     "o": [
+      "Monter en haut",
+      "Descendre en bas",
+      "Prévoir à l'avance",
+      "Monter sur scène"
+     ],
+     "c": 3,
+     "t": 20
+    },
+    {
+     "q": "Quel prénom n'est PAS l'anagramme d'un pays ?",
+     "o": [
+      "Marco",
+      "Liam",
+      "Daniel",
+      "Nabil"
+     ],
+     "c": 2,
+     "t": 25
+    },
+    {
+     "q": "« Résoudre » au présent : ils…",
+     "o": [
+      "résolvent",
+      "résoudent",
+      "résoluent",
+      "résolent"
+     ],
+     "c": 0,
+     "t": 20
+    },
+    {
+     "s": 1,
+     "q": "Logique",
+     "sub": "Prenez le temps de réfléchir…"
+    },
+    {
+     "q": "Un berger a 17 moutons. Tous s'échappent sauf 9. Combien lui en reste-t-il ?",
+     "o": [
+      "8",
+      "9",
+      "17",
+      "0"
+     ],
+     "c": 1,
+     "t": 30
+    },
+    {
+     "q": "Pendant une course, vous doublez le deuxième. Vous êtes…",
+     "o": [
+      "Premier",
+      "Deuxième",
+      "Troisième",
+      "Dernier"
+     ],
+     "c": 1,
+     "t": 30
+    },
+    {
+     "q": "Deux pères et deux fils partent à la pêche, dont un grand-père et son petit-fils. Combien sont-ils ?",
+     "o": [
+      "2",
+      "3",
+      "4",
+      "6"
+     ],
+     "c": 1,
+     "t": 30
+    },
+    {
+     "q": "5 machines font 5 objets en 5 minutes. Combien de temps pour que 100 machines fassent 100 objets ?",
+     "o": [
+      "1 minute",
+      "5 minutes",
+      "20 minutes",
+      "100 minutes"
+     ],
+     "c": 1,
+     "t": 30
+    },
+    {
+     "q": "Deux pièces font 30 centimes, et l'une n'est pas une pièce de 10. Lesquelles ?",
+     "o": [
+      "20 et 10 centimes",
+      "Deux pièces de 15",
+      "25 et 5 centimes",
+      "C'est impossible"
+     ],
+     "c": 0,
+     "t": 30
+    }
+   ]
+  }
+ ]
+}

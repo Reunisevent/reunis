@@ -2,7 +2,7 @@ const { Client } = require('@notionhq/client');
 const { queryAll } = require('./_notion');
 const notion = new Client({ auth: process.env.NOTION_TOKEN });
 
-// Base Notion « Quiz » (une ligne = une question). À renseigner une fois la base
+// Base Notion « Quiz » (une ligne = une question, ou un écran de thème si Type = Thème). À renseigner une fois la base
 // créée et partagée avec l'intégration « Réunis » — ou via la variable Vercel QUIZ_DB_ID.
 const QUIZ_DB = process.env.QUIZ_DB_ID || '';
 
@@ -39,20 +39,27 @@ module.exports = async function handler(req, res) {
       const p = page.properties || {};
       const q = text(prop(p, 'Question', 'Name', 'Nom')).trim();
       if (!q) continue;
+      const quizName = text(prop(p, 'Quiz')).trim() || 'Quiz';
+      const ordRaw = parseFloat(text(prop(p, 'Ordre', 'N°', 'Numéro')));
+      const order0 = Number.isFinite(ordRaw) ? ordRaw : 999;
+      // Ligne « Thème » : écran de titre affiché entre les questions
+      if (/^(th|sec|intro)/i.test(norm(text(prop(p, 'Type'))))) {
+        if (!groups.has(quizName)) groups.set(quizName, []);
+        groups.get(quizName).push({ s: 1, q, sub: text(prop(p, 'Texte', 'Sous-titre', 'Description')).trim(), order: order0, created: page.created_time });
+        continue;
+      }
       const o = ['A', 'B', 'C', 'D'].map(l => text(prop(p, l, 'Réponse ' + l)).trim());
       const good = text(prop(p, 'Bonne réponse', 'Bonne reponse', 'Réponse')).trim().toUpperCase().charAt(0);
       const c = 'ABCD'.indexOf(good);
       const t = parseInt(text(prop(p, 'Durée', 'Duree', 'Durée (s)', 'Temps')), 10) || 20;
-      const order = parseFloat(text(prop(p, 'Ordre', 'N°', 'Numéro'))) || 999;
-      const quiz = text(prop(p, 'Quiz')).trim() || 'Quiz';
-      if (!groups.has(quiz)) groups.set(quiz, []);
-      groups.get(quiz).push({ q, o, c: c < 0 ? 0 : c, t, order, created: page.created_time });
+      if (!groups.has(quizName)) groups.set(quizName, []);
+      groups.get(quizName).push({ q, o, c: c < 0 ? 0 : c, t, order: order0, created: page.created_time });
     }
     const quizzes = [...groups.entries()].map(([title, qs]) => ({
       title,
       qs: qs
         .sort((a, b) => a.order - b.order || a.created.localeCompare(b.created))
-        .map(({ q, o, c, t }) => ({ q, o, c, t }))
+        .map(({ s, q, sub, o, c, t }) => (s ? { s: 1, q, sub } : { q, o, c, t }))
     })).sort((a, b) => a.title.localeCompare(b.title, 'fr'));
     res.status(200).json({ configured: true, quizzes });
   } catch (err) {
